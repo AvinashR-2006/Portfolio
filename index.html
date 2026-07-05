@@ -333,6 +333,19 @@
       background: var(--accent);
     }
 
+    .buy-alt {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .buy-alt a {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
     .btn-card {
       width: 100%;
       margin-top: auto;
@@ -1216,14 +1229,20 @@
               <span class="badge">Flood Fill</span>
               <span class="badge">PID Control</span>
             </div>
-            <!-- Swap this href to a payment link (e.g. Razorpay/Stripe) when ready; keep the mailto as a fallback -->
+            <!-- Swap this href to a payment link (e.g. Razorpay/Stripe) when ready. Primary opens Gmail web compose (works in any browser); the fallback below uses the visitor's own mail app. -->
             <a
               class="btn btn-buy"
-              data-buy-link-type="mailto"
-              href="mailto:avinash2410032@ssn.edu.in?subject=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F"
+              data-buy-link-type="gmail"
+              target="_blank"
+              rel="noreferrer"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=avinash2410032@ssn.edu.in&su=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F"
             >
               Buy this PCB
             </a>
+            <span class="buy-alt">
+              Prefer your own email app?
+              <a href="mailto:avinash2410032@ssn.edu.in?subject=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F">Email directly</a>
+            </span>
           </div>
         </article>
 
