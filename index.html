@@ -1,37 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Avinash R | Robotics &amp; Embedded Systems Engineer</title>
   <meta
     name="description"
-    content="Avinash R portfolio - EEE Undergraduate, Robotics and Embedded Systems Developer"
+    content="Avinash R — EEE undergraduate at SSN College of Engineering building robotics, embedded systems, PCBs, and full-stack products. Explore projects including FitTrack, Pharma ERP, and a custom-fabricated line-follower PCB."
   />
-  <title>Avinash R | Portfolio</title>
+  <meta name="keywords" content="Avinash R, robotics engineer, embedded systems, PCB design, EEE student, SSN College of Engineering, FitTrack, Pharma ERP, IEEE PES, IEEE PELS" />
+  <meta name="author" content="Avinash R" />
+  <link rel="canonical" href="https://avinashr-2006.github.io/Portfolio/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Avinash R | Robotics & Embedded Systems Engineer" />
+  <meta property="og:description" content="EEE undergraduate building robotics, embedded systems, PCBs, and full-stack products. Explore FitTrack, Pharma ERP, and a custom-fabricated line-follower PCB." />
+  <meta property="og:url" content="https://avinashr-2006.github.io/Portfolio/" />
+  <meta property="og:image" content="https://avinashr-2006.github.io/Portfolio/media-inbox/profile-photo.jpg" />
+  <meta property="og:site_name" content="Avinash R — Portfolio" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avinash R | Robotics & Embedded Systems Engineer" />
+  <meta name="twitter:description" content="EEE undergraduate building robotics, embedded systems, PCBs, and full-stack products." />
+  <meta name="twitter:image" content="https://avinashr-2006.github.io/Portfolio/media-inbox/profile-photo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <style>
     :root {
-      --bg: #050816;
-      --panel: rgba(11, 18, 35, 0.72);
-      --card: rgba(255, 255, 255, 0.07);
-      --line: rgba(255, 255, 255, 0.12);
-      --text: #f5f8ff;
-      --muted: #a9b7d0;
-      --accent: #7dd3fc;
-      --accent-2: #a78bfa;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-      --glow: 0 0 24px rgba(125, 211, 252, 0.22);
-      --radius: 26px;
-      --radius-sm: 16px;
+      --bg: #f8f5ec;
+      --bg-soft: #f1ebdc;
+      --surface: #fffdf8;
+      --text: #2a2823;
+      --muted: #6f6858;
+      --line: #e2dac2;
+      --accent: #1f6f64;
+      --accent-dark: #154e46;
+      --accent-soft: rgba(31, 111, 100, 0.1);
+      --shadow: 0 20px 48px rgba(42, 40, 35, 0.08);
+      --radius: 20px;
+      --radius-sm: 12px;
       --max-width: 1180px;
+      --serif: "Fraunces", "Georgia", serif;
+      --sans: "Inter", sans-serif;
     }
 
     * {
@@ -45,50 +64,12 @@
     }
 
     body {
-      font-family: "Inter", sans-serif;
+      font-family: var(--sans);
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(125, 211, 252, 0.16), transparent 24%),
-        radial-gradient(circle at 85% 10%, rgba(167, 139, 250, 0.18), transparent 22%),
-        linear-gradient(135deg, #02040c 0%, #060c1d 45%, #0c1631 100%);
+      background: var(--bg);
       min-height: 100vh;
       line-height: 1.65;
       overflow-x: hidden;
-    }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    body::before {
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 85%);
-    }
-
-    body::after {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.12), transparent 20%),
-        radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.12), transparent 20%);
-      filter: blur(42px);
-      animation: floatBackground 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatBackground {
-      from {
-        transform: translateY(0) scale(1);
-      }
-
-      to {
-        transform: translateY(-18px) scale(1.04);
-      }
     }
 
     a {
@@ -101,26 +82,30 @@
       max-width: 100%;
     }
 
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
     .container {
       width: min(calc(100% - 2rem), var(--max-width));
       margin: 0 auto;
     }
 
     .section {
-      padding: 92px 0;
+      padding: 96px 0;
     }
 
-    .glass {
-      background: var(--panel);
+    .surface {
+      background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(24px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
@@ -129,6 +114,7 @@
       transform: none;
     }
 
+    /* Nav */
     .nav-shell {
       position: sticky;
       top: 0;
@@ -141,27 +127,31 @@
       justify-content: space-between;
       align-items: center;
       gap: 18px;
-      padding: 14px 20px;
+      padding: 14px 22px;
       border-radius: 999px;
+      background: rgba(248, 245, 236, 0.86);
+      backdrop-filter: blur(10px);
     }
 
     .brand {
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.95rem;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
     .nav-links a {
       color: var(--muted);
       position: relative;
-      transition: 0.25s ease;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     .nav-links a::after {
@@ -171,16 +161,15 @@
       bottom: -6px;
       width: 100%;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
-      transition: 0.25s ease;
+      transition: transform 0.25s ease;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--text);
-      transform: translateY(-1px);
     }
 
     .nav-links a:hover::after,
@@ -192,9 +181,9 @@
       display: none;
       width: 42px;
       height: 42px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface);
       color: var(--text);
       cursor: pointer;
       align-items: center;
@@ -211,6 +200,7 @@
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
+    /* Hero */
     .hero {
       min-height: calc(100vh - 100px);
       display: flex;
@@ -220,72 +210,63 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 32px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
       align-items: center;
-    }
-
-    .eyebrow,
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #dcf6ff;
-      font-size: 0.92rem;
     }
 
     .eyebrow {
-      margin-bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 111, 100, 0.22);
+      color: var(--accent-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 24px;
     }
 
-    .kicker {
-      margin-bottom: 16px;
-    }
-
-    .eyebrow::before,
-    .kicker::before {
+    .eyebrow::before {
       content: "";
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: var(--glow);
+      background: var(--accent);
     }
 
     .hero-name {
-      font-size: clamp(3.2rem, 7vw, 6.2rem);
-      line-height: 0.95;
-      letter-spacing: -0.06em;
-      margin-bottom: 12px;
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      line-height: 1.02;
+      margin-bottom: 14px;
+      color: var(--text);
     }
 
     .hero-name span {
-      background: linear-gradient(135deg, #ffffff 10%, var(--accent) 45%, #d8b4fe 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--accent);
     }
 
     .hero-title {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      color: var(--text);
     }
 
     .typing-line {
-      min-height: 34px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 16px;
+      min-height: 30px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-family: var(--serif);
+      font-style: italic;
+      margin-bottom: 18px;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 650px;
+      max-width: 620px;
     }
 
     .hero-tagline {
@@ -293,7 +274,7 @@
     }
 
     .hero-description {
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .actions {
@@ -304,312 +285,569 @@
 
     .btn {
       position: relative;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 22px;
+      padding: 13px 24px;
       border-radius: 999px;
       border: 1px solid transparent;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
-      transition: 0.25s ease;
-    }
-
-    .btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-      transform: translateX(-120%);
-      transition: 0.5s ease;
-    }
-
-    .btn:hover::before {
-      transform: translateX(120%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+      transform: translateY(-2px);
     }
 
     .btn-primary {
-      color: #05101c;
-      background: linear-gradient(135deg, var(--accent), #d9f6ff);
+      color: #fff;
+      background: var(--accent);
     }
 
-    .btn-secondary,
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 14px 28px rgba(31, 111, 100, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-buy {
+      color: #fff;
+      background: var(--accent-dark);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent);
+    }
+
     .btn-card {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .hero-panel,
-    .about-card,
-    .feature-banner,
-    .edu-card,
-    .skill-group,
-    .project-card,
-    .featured-card,
-    .contact-card {
-      border-radius: var(--radius);
+      width: 100%;
+      margin-top: auto;
+      background: transparent;
       border: 1px solid var(--line);
+      color: var(--text);
     }
 
-    .hero-panel {
-      padding: 28px;
+    .btn-card:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
     }
 
-    .hero-panel-grid {
+    /* Hero photo */
+    .hero-photo-wrap {
+      position: relative;
+      justify-self: end;
+      width: min(320px, 80%);
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 5;
+      background: var(--bg-soft);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      bottom: -16px;
+      left: -22px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      transform: rotate(2deg);
+    }
+
+    .hero-photo-tag strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+    }
+
+    .hero-photo-tag span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .hero-stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
+      margin-top: 34px;
     }
 
-    .stat,
-    .mini {
-      padding: 18px;
+    .stat {
+      padding: 16px 18px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: 0.3s ease;
-    }
-
-    .stat:hover,
-    .mini:hover,
-    .project-card:hover,
-    .featured-card:hover,
-    .contact-item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.28);
-      box-shadow: var(--glow);
+      border: 1px solid var(--line);
+      background: var(--surface);
     }
 
     .stat strong {
       display: block;
-      font-size: 1.7rem;
-      margin-bottom: 6px;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--accent-dark);
     }
 
-    .stat span,
-    .mini span,
-    .section-subtitle,
-    .about-card p,
-    .edu-card p,
-    .card-body p,
-    .contact-card p,
-    .contact-note li {
+    .stat span {
       color: var(--muted);
+      font-size: 0.85rem;
     }
 
-    .mini strong {
-      display: block;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-
-    .panel-stack {
-      display: grid;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
+    /* Section heads */
     .section-head {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
+      max-width: 760px;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: clamp(2rem, 2.4vw + 1rem, 3.1rem);
-      line-height: 1.06;
-      margin-bottom: 12px;
-      letter-spacing: -0.03em;
+      font-size: clamp(1.9rem, 2vw + 1.2rem, 2.8rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
+      color: var(--text);
     }
 
     .section-subtitle {
-      max-width: 760px;
-    }
-    .about-card,
-    .feature-banner,
-    .contact-card,
-    .skill-group,
-    .edu-card {
-      padding: 30px;
+      color: var(--muted);
     }
 
-    .education-grid,
-    .featured-grid,
-    .projects-grid,
-    .skills-grid,
-    .contact-grid {
+    /* About */
+    .about-card {
+      padding: 40px;
+      border-radius: var(--radius);
       display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+    }
+
+    .about-card p + p {
+      margin-top: 16px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+    }
+
+    .about-pull {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      align-self: start;
+    }
+
+    /* Education */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
+    .edu-card {
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+
+    .edu-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .edu-card p {
+      color: var(--muted);
+    }
+
+    /* Achievements */
     .achievement-list {
       display: grid;
-      gap: 18px;
+      gap: 14px;
     }
 
     .achievement-item {
-      padding: 20px 22px;
+      padding: 20px 24px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--muted);
-      transition: 0.25s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .achievement-item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.28);
-      box-shadow: var(--glow);
+      transform: translateX(4px);
+      border-color: var(--accent);
     }
 
     .achievement-item strong {
       display: block;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      font-family: var(--serif);
+      font-size: 1.05rem;
     }
 
-    .activities-grid {
+    /* Projects */
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 28px;
     }
 
-    .activity-card {
-      overflow: hidden;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 16, 33, 0.82));
-      transition: 0.35s ease;
-    }
-
-    .activity-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(125, 211, 252, 0.28);
-      box-shadow: var(--glow);
-    }
-
-    .education-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .featured-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-bottom: 28px;
-    }
-
-    .projects-grid,
-    .skills-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .contact-grid {
-      grid-template-columns: 0.95fr 1.05fr;
-    }
-
-    .featured-card,
     .project-card {
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 16, 33, 0.82));
-      transition: 0.35s ease;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 54px rgba(42, 40, 35, 0.12);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .project-card.featured:hover {
+      transform: none;
     }
 
     .card-image {
       aspect-ratio: 16 / 10;
+      min-height: 200px;
       overflow: hidden;
-      background: #0d1529;
+      background: var(--bg-soft);
       position: relative;
     }
 
-    .card-image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(4, 8, 18, 0.42), transparent 58%);
+    .project-card.featured .card-image {
+      aspect-ratio: auto;
+      height: 100%;
     }
 
     .card-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s ease;
+      transition: transform 0.5s ease;
     }
 
-    .featured-card:hover .card-image img,
     .project-card:hover .card-image img {
-      transform: scale(1.08);
+      transform: scale(1.05);
     }
 
     .card-body {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding: 22px;
+      padding: 26px;
       height: 100%;
     }
 
-    .badge-row,
-    .skill-pills,
-    .contact-list {
+    .card-body h3 {
+      font-size: 1.25rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 111, 100, 0.18);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-links .btn {
+      flex: 1;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Media slot (video facade) */
+    .media-slot {
+      position: relative;
+    }
+
+    .play-btn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--accent-dark);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(42, 40, 35, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .media-slot video,
+    .media-slot iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(42, 40, 35, 0.55);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* PCB card */
+    .pcb-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 28px;
+    }
+
+    .pcb-media {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .pcb-media .card-image {
+      aspect-ratio: auto;
+      min-height: 220px;
+    }
+
+    .pcb-body {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pcb-body p {
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .skill-group {
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-group h3 span {
+      color: var(--accent);
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .skill-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .badge,
     .skill-pills span {
-      padding: 8px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      color: #def3ff;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .btn-card {
-      width: 100%;
-      margin-top: auto;
+      font-size: 0.86rem;
       color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
     }
 
-    .skill-group h3 {
-      margin-bottom: 16px;
-      font-size: 1.15rem;
+    /* Leadership */
+    .leadership-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
     }
 
-    .skill-group h3 span {
-      color: var(--accent);
-      margin-right: 10px;
+    .leadership-highlight {
+      padding: 30px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      position: relative;
+    }
+
+    .leadership-highlight .role-tag {
+      display: inline-block;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .leadership-highlight h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .leadership-highlight p {
+      color: var(--muted);
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .activity-card {
+      padding: 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .activity-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .activity-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+    }
+
+    .contact-card {
+      padding: 32px;
+      border-radius: var(--radius);
     }
 
     .contact-list {
       display: grid;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 12px;
     }
 
     .contact-item {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       padding: 14px 16px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: 0.25s ease;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
     }
 
     .contact-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(125, 211, 252, 0.2), rgba(167, 139, 250, 0.22));
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
@@ -619,65 +857,92 @@
     }
 
     .contact-note strong {
-      font-size: 1.15rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    .contact-note p {
+      color: var(--muted);
     }
 
     .contact-note ul {
       list-style: none;
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     .contact-note li {
       padding-left: 18px;
       position: relative;
+      color: var(--muted);
     }
 
     .contact-note li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 11px;
-      width: 8px;
-      height: 8px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: var(--accent);
     }
 
     footer {
-      padding: 26px 0 52px;
+      padding: 30px 0 56px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.9rem;
     }
 
     @media (max-width: 1060px) {
       .hero-grid,
-      .featured-grid,
+      .about-card,
+      .education-grid,
       .projects-grid,
       .skills-grid,
       .contact-grid,
-      .activities-grid,
-      .education-grid {
+      .leadership-highlights {
         grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+
+      .pcb-card {
+        grid-template-columns: 1fr;
+      }
+
+      .pcb-media {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .hero-photo-wrap {
+        justify-self: start;
+        margin-top: 10px;
+      }
+
+      .activities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 760px) {
       .section {
-        padding: 70px 0;
+        padding: 68px 0;
       }
 
       .nav-shell {
-        padding-top: 8px;
+        padding-top: 10px;
       }
 
       .navbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+        flex-wrap: wrap;
         border-radius: 20px;
         padding: 10px 14px;
-        gap: 10px;
       }
 
       .menu-toggle {
@@ -689,7 +954,7 @@
         width: 100%;
         padding-top: 10px;
         gap: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid var(--line);
       }
 
       .navbar.menu-open .nav-links {
@@ -709,82 +974,25 @@
         transform: translateY(-7px) rotate(-45deg);
       }
 
-      .nav-links a {
-        font-size: 0.82rem;
-        padding: 6px 0;
-      }
-
       .hero {
         min-height: auto;
         padding-top: 40px;
       }
 
-      .hero-name {
-        font-size: clamp(2.4rem, 12vw, 3.7rem);
+      .about-card {
+        padding: 26px;
       }
 
-      .brand {
-        font-size: 0.78rem;
-        letter-spacing: 0.05em;
-      }
-
-      .hero-panel,
-      .about-card,
-      .feature-banner,
-      .contact-card,
-      .skill-group,
-      .edu-card,
-      .card-body {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
-      .hero-panel-grid {
+      .activities-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-title {
-        font-size: 0.98rem;
+      .pcb-media {
+        grid-template-columns: 1fr;
       }
 
-      .typing-line {
-        min-height: 28px;
-        font-size: 0.95rem;
-      }
-
-      .hero-tagline,
-      .hero-description,
-      .section-subtitle,
-      .about-card p,
-      .card-body p,
-      .contact-card p,
-      .contact-note li,
-      .achievement-item {
-        font-size: 0.94rem;
-      }
-
-      .section-title {
-        font-size: clamp(1.7rem, 7vw, 2.3rem);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .navbar {
-        align-items: center;
-        flex-direction: row;
-      }
-
-      .navbar.menu-open {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links a {
-        font-size: 0.78rem;
-      }
-
-      .hero {
-        padding-top: 36px;
+      .pcb-body {
+        padding: 26px;
       }
     }
   </style>
@@ -792,17 +1000,18 @@
 <body>
   <!--
     EDITABLE AREAS
-    1. Hero text and resume link
+    1. Hero text, photo, and resume link
     2. About section content
     3. Education details
-    4. Project images, descriptions, and GitHub buttons
+    4. Project cards, images, videos, and links
     5. Skills and contact information
-    Replace project image URLs with your real images when ready.
+    Drop real photos/videos into /media-inbox using the filenames listed in media-inbox/README.md
+    and they will automatically replace the placeholder graphics.
   -->
 
   <div class="nav-shell">
     <div class="container">
-      <nav class="navbar glass" id="navbar">
+      <nav class="navbar surface" id="navbar">
         <a href="#home" class="brand">Avinash R</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" type="button">
           <span></span>
@@ -816,7 +1025,7 @@
           <a href="#achievements">Achievements</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
-          <a href="#activities">Activities</a>
+          <a href="#leadership">Leadership</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -826,54 +1035,51 @@
   <header id="home" class="hero">
     <div class="container hero-grid">
       <div class="reveal">
-        <div class="eyebrow">Premium Engineering Portfolio</div>
-        <h1 class="hero-name"><span>Avinash R</span></h1>
-        <p class="hero-title">EEE Undergraduate | Robotics &amp; Embedded Systems Developer</p>
+        <div class="eyebrow">EEE Undergraduate · SSN College of Engineering</div>
+        <h1 class="hero-name">Avinash R</h1>
+        <p class="hero-title">Robotics &amp; Embedded Systems Engineer</p>
         <div class="typing-line">
           <span id="typing-text"></span>
           <span>|</span>
         </div>
         <p class="hero-tagline">
-          Passionate about building intelligent systems combining electronics, software, and mechanical design.
+          I build intelligent systems that sit at the intersection of hardware and software.
         </p>
         <p class="hero-description">
-          I build practical engineering solutions ranging from autonomous robots and embedded systems to
-          product-focused prototypes with real-world value.
+          From custom-fabricated PCBs and autonomous robots to full-stack products like FitTrack and a
+          pharmaceutical ERP, I turn ideas into working engineering solutions.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">View Projects</a>
-          <!-- EDIT: Replace resume.pdf with your actual resume file -->
           <a class="btn btn-secondary" href="avinash_resume.pdf" target="_blank" rel="noreferrer">
             Download Resume
           </a>
         </div>
-      </div>
 
-      <div class="hero-panel glass reveal">
-        <div class="hero-panel-grid">
+        <div class="hero-stats">
           <div class="stat">
             <strong>2nd Year</strong>
             <span>BE EEE at SSN College of Engineering</span>
           </div>
           <div class="stat">
-            <strong>11+</strong>
-            <span>Engineering and product-focused projects</span>
-          </div>
-          <div class="mini">
-            <strong>Core Focus</strong>
-            <span>Robotics, embedded systems, control systems, and product design</span>
-          </div>
-          <div class="mini">
-            <strong>Hands-On Builder</strong>
-            <span>Scooters, robots, PCB work, automation systems, and prototypes</span>
+            <strong>13+</strong>
+            <span>Engineering &amp; product-focused projects</span>
           </div>
         </div>
+      </div>
 
-        <div class="panel-stack">
-          <div class="mini">
-            <strong>What I Build</strong>
-            <span>I design and build intelligent systems combining electronics, code, and mechanical design.</span>
-          </div>
+      <div class="hero-photo-wrap reveal">
+        <div class="hero-photo-frame">
+          <img
+            src="media-inbox/profile-photo.jpg"
+            onerror="this.onerror=null;this.src='media-inbox/profile-photo.svg'"
+            alt="Avinash R"
+            loading="lazy"
+          />
+        </div>
+        <div class="hero-photo-tag surface">
+          <strong>Avinash R</strong>
+          <span>Robotics · Embedded · Product</span>
         </div>
       </div>
     </div>
@@ -882,37 +1088,23 @@
   <main>
     <section id="about" class="section">
       <div class="container">
-        <div class="about-card glass reveal">
-          <div class="section-head">
+        <div class="about-card surface reveal">
+          <div>
             <div class="kicker">About Me</div>
             <h2 class="section-title">Building at the intersection of hardware and software</h2>
+            <p>
+              I'm a second-year Electrical and Electronics Engineering student at SSN College of Engineering,
+              focused on building intelligent systems that combine hardware and software.
+            </p>
+            <p>
+              My work spans autonomous robots, embedded systems, custom-fabricated PCBs, and full-stack
+              software products — from a foldable electric scooter to a production-grade pharmaceutical ERP.
+              I enjoy taking ideas from concept to a working, testable build.
+            </p>
           </div>
-
-          <p>
-            I am a second-year Electrical and Electronics Engineering student at SSN College of Engineering,
-            passionate about building intelligent systems at the intersection of hardware and software.
-          </p>
-          <p>
-            From developing autonomous robots to designing embedded systems, working on PCB-based solutions,
-            and building a foldable electric scooter, I enjoy turning ideas into real engineering products
-            that are both functional and practical.
-          </p>
-          <p>
-            I am especially interested in robotics, embedded systems, and product design. I enjoy learning by
-            building, solving problems hands-on, and exploring how electronics, programming, and mechanical
-            design can come together to create impactful solutions.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="feature-banner glass reveal">
-          <div class="kicker">What I Build</div>
-          <h2 class="section-title">Intelligent systems with practical engineering impact</h2>
-          <p class="section-subtitle">
-            I design and build intelligent systems combining electronics, code, and mechanical design.
+          <p class="about-pull">
+            "I learn by building — solving problems hands-on and combining electronics, code, and
+            mechanical design into solutions that actually work."
           </p>
         </div>
       </div>
@@ -930,15 +1122,15 @@
         </div>
 
         <div class="education-grid">
-          <article class="edu-card glass reveal">
+          <article class="edu-card surface reveal">
             <h3>SSN College of Engineering</h3>
-            <p>Bachelor of Engineering (EEE)</p>
-            <p>2024 - Present</p>
+            <p>Bachelor of Engineering, Electrical &amp; Electronics Engineering</p>
+            <p>2024 – Present</p>
           </article>
 
-          <article class="edu-card glass reveal">
+          <article class="edu-card surface reveal">
             <h3>PSBB Millennium School, Gerugambakkam</h3>
-            <p>Class 12</p>
+            <p>Class XII</p>
             <p>92.2%</p>
           </article>
         </div>
@@ -951,29 +1143,29 @@
           <div class="kicker">Achievements</div>
           <h2 class="section-title">Competition wins and recognitions</h2>
           <p class="section-subtitle">
-            Competitive robotics experiences that reflect strong execution, problem-solving, and consistency under pressure.
+            Competitive robotics results that reflect strong execution and problem-solving under pressure.
           </p>
         </div>
 
         <div class="achievement-list">
-          <article class="achievement-item glass reveal">
-            <strong>1st Prize - Line Follower Robot</strong>
-            IIT Madras RoboRun - 2026
+          <article class="achievement-item reveal">
+            <strong>1st Prize — Line Follower Robot</strong>
+            IIT Madras RoboRun
           </article>
 
-          <article class="achievement-item glass reveal">
-            <strong>1st Prize - Line Follower Robot</strong>
-            CEG Kurukshetra -2026
+          <article class="achievement-item reveal">
+            <strong>1st Prize — Line Follower Robot</strong>
+            CEG Kurukshetra
           </article>
 
-          <article class="achievement-item glass reveal">
-            <strong>2nd Prize - Maze Navigator</strong>
-            REC Tittanium - 2026
+          <article class="achievement-item reveal">
+            <strong>2nd Prize — Maze Navigator</strong>
+            REC Tittanium
           </article>
 
-          <article class="achievement-item glass reveal">
-            <strong>Cleared Stage 2 - E-Yantra Robotics Competition</strong>
-            IIT Bombay - 2026
+          <article class="achievement-item reveal">
+            <strong>Cleared Stage 2 — E-Yantra Robotics Competition</strong>
+            IIT Bombay
           </article>
         </div>
       </div>
@@ -983,23 +1175,127 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="kicker">Projects</div>
-          <h2 class="section-title">Project Showcase</h2>
+          <h2 class="section-title">Project showcase</h2>
           <p class="section-subtitle">
-            A selection of robotics, embedded, electronics, PCB, and product design projects built through hands-on engineering.
+            A selection of robotics, embedded, PCB, and full-stack product work built through hands-on
+            engineering.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card glass reveal">
+        <!-- Dedicated PCB project -->
+        <article class="pcb-card surface reveal">
+          <div class="pcb-media">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="line-follower-robot.jpeg" alt="Line Follower Robot" />
+              <img
+                src="media-inbox/pcb-photo.jpg"
+                onerror="this.onerror=null;this.src='media-inbox/pcb-photo.svg'"
+                alt="Maze Solver Line Follower Robot custom PCB"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-image">
+              <img
+                src="media-inbox/pcb-photo-2.jpg"
+                onerror="this.onerror=null;this.src='media-inbox/pcb-photo.svg'"
+                alt="Custom line-follower robot PCB, fabricated and assembled"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="pcb-body">
+            <div class="kicker">Custom Hardware</div>
+            <h3 style="font-size:1.4rem;">Maze Solver Line Follower Robot — Custom PCB</h3>
+            <p>
+              Designed and fabricated a custom PCB from schematic to finished board for a maze-solving,
+              line-following robot. The board integrates motor drivers, sensor arrays, and microcontroller
+              circuitry into a single compact platform, taken through layout, fabrication, and assembly.
+            </p>
+            <div class="badge-row">
+              <span class="badge">KiCad</span>
+              <span class="badge">PCB Fabrication</span>
+              <span class="badge">Flood Fill</span>
+              <span class="badge">PID Control</span>
+            </div>
+            <!-- Swap this href to a payment link (e.g. Razorpay/Stripe) when ready; keep the mailto as a fallback -->
+            <a
+              class="btn btn-buy"
+              data-buy-link-type="mailto"
+              href="mailto:avinash2410032@ssn.edu.in?subject=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F"
+            >
+              Buy this PCB
+            </a>
+          </div>
+        </article>
+
+        <div class="projects-grid">
+          <!-- FitTrack -->
+          <article class="project-card featured surface reveal">
+            <div class="card-image media-slot" data-video-src="media-inbox/fittrack-demo.mp4" data-youtube-id="">
+              <img
+                src="media-inbox/fittrack-preview.jpg"
+                onerror="this.onerror=null;this.src='media-inbox/fittrack-preview.svg'"
+                alt="FitTrack app preview"
+                loading="lazy"
+              />
+              <button class="play-btn" type="button" aria-label="Play FitTrack demo video">&#9658;</button>
+            </div>
+            <div class="card-body">
+              <h3>FitTrack</h3>
+              <p>
+                A fitness and nutrition tracker that combines meal logging and workout tracking in a single
+                flow, so users can monitor calorie targets and training progress without switching apps.
+              </p>
+              <div class="badge-row">
+                <span class="badge">Full-Stack</span>
+                <span class="badge">Nutrition Tracking</span>
+                <span class="badge">Workout Logging</span>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-secondary" href="https://fittrack-phi-ecru.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
+                <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pharma ERP -->
+          <article class="project-card featured surface reveal">
+            <div class="card-image media-slot" data-video-src="media-inbox/pharma-erp-demo.mp4" data-youtube-id="">
+              <img
+                src="media-inbox/pharma-erp-preview.jpg"
+                onerror="this.onerror=null;this.src='media-inbox/pharma-erp-preview.svg'"
+                alt="Pharma ERP application preview"
+                loading="lazy"
+              />
+              <button class="play-btn" type="button" aria-label="Play Pharma ERP demo video">&#9658;</button>
+            </div>
+            <div class="card-body">
+              <h3>SAAR Pharma ERP</h3>
+              <p>
+                A cloud-based, GxP-aware manufacturing ERP for small-to-mid-size pharmaceutical manufacturers —
+                covering inward, quality control, production, batch release, orders and despatch, inventory,
+                and compliance with an immutable, database-level audit trail.
+              </p>
+              <div class="badge-row">
+                <span class="badge">React + Vite</span>
+                <span class="badge">Supabase</span>
+                <span class="badge">Multi-Tenant SaaS</span>
+              </div>
+              <div class="card-links">
+                <a class="btn btn-secondary" href="https://pharma-erp-iota.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
+                <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card surface reveal">
+            <div class="card-image">
+              <img src="line-follower-robot.jpeg" alt="Line Follower Robot" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>Line Follower Robot</h3>
               <p>
-                Built using ESP32 and IR sensors with PID-based control, this robot delivers accurate and
-                smooth path tracking with improved stability during turns.
+                An ESP32-based line-tracking robot using IR sensors and a tuned PID control loop for
+                accurate, stable path following through turns.
               </p>
               <div class="badge-row">
                 <span class="badge">ESP32</span>
@@ -1010,16 +1306,15 @@
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="maze-solver-robot.jpeg" alt="Maze Solver Robot" />
+              <img src="maze-solver-robot.jpeg" alt="Maze Solver Robot" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>Maze Solver Robot</h3>
               <p>
-                Implemented flood fill based maze navigation to create a robot capable of analyzing paths,
-                selecting efficient routes, and solving structured mazes autonomously.
+                An autonomous robot implementing the Flood Fill algorithm to analyze paths and navigate
+                structured mazes via the shortest available route.
               </p>
               <div class="badge-row">
                 <span class="badge">Flood Fill</span>
@@ -1030,56 +1325,91 @@
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="foldable-electric-scooter.jpeg" alt="Foldable Electric Scooter" />
+              <img src="foldable-electric-scooter.jpeg" alt="Foldable Electric Scooter" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>Foldable Electric Scooter</h3>
               <p>
-                Developed a compact electric scooter concept with foldable mechanical design, controlled
-                acceleration, and a strong product-oriented engineering approach.
+                A compact electric scooter with BLDC motor control and multi-mode acceleration, designed for
+                structural compactness and real-world usability.
               </p>
               <div class="badge-row">
+                <span class="badge">BLDC Control</span>
                 <span class="badge">Mechanical Design</span>
-                <span class="badge">Motor Control</span>
                 <span class="badge">Product Build</span>
               </div>
               <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="voice-controlled-wheeler.jpeg" alt="Voice Controlled 3-Way Segmented Wheeler" />
+              <img src="voice-controlled-wheeler.jpeg" alt="Voice Controlled 3-Way Segmented Wheeler" loading="lazy" />
             </div>
             <div class="card-body">
-              <h3>Voice Controlled 3-Way Segmented Wheeler</h3>
+              <h3>Voice-Controlled Segmented Wheeler</h3>
               <p>
-                Built a direction-responsive robotic platform capable of segmented movement through voice
-                command inputs, combining motion control with intuitive interaction.
+                A direction-responsive robotic platform combining speech recognition with embedded motor
+                drivers for real-time voice-commanded movement.
               </p>
               <div class="badge-row">
-                <span class="badge">Voice Control</span>
+                <span class="badge">Speech Recognition</span>
                 <span class="badge">Robotics</span>
-                <span class="badge">Motion System</span>
+                <span class="badge">Motion Control</span>
               </div>
               <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="volume-level-indicator.jpeg" alt="Volume Level Indicator" />
+              <img src="home-pass-system.png" alt="Smart Home Pass System" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Smart Home Pass System</h3>
+              <p>
+                A secure digital outpass system for hostels with a streamlined, role-based approval workflow
+                and tracking.
+              </p>
+              <div class="badge-row">
+                <span class="badge">Embedded</span>
+                <span class="badge">Web</span>
+                <span class="badge">Access Control</span>
+              </div>
+              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card surface reveal">
+            <div class="card-image">
+              <img src="home-automation-system.jpeg" alt="Home Automation System" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Home Automation System</h3>
+              <p>
+                An embedded IoT system for remote monitoring and control of household appliances over a
+                lightweight communication interface.
+              </p>
+              <div class="badge-row">
+                <span class="badge">IoT</span>
+                <span class="badge">Embedded C</span>
+                <span class="badge">Automation</span>
+              </div>
+              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card surface reveal">
+            <div class="card-image">
+              <img src="volume-level-indicator.jpeg" alt="Volume Level Indicator" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>Volume Level Indicator</h3>
               <p>
-                Designed an electronic circuit that visualizes audio intensity through LED output, creating a
-                simple and effective hardware-based signal monitoring solution.
+                An analog circuit that visualizes audio intensity through LED output — a simple, effective
+                hardware signal-monitoring build.
               </p>
               <div class="badge-row">
                 <span class="badge">Analog Electronics</span>
@@ -1090,76 +1420,34 @@
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="home-pass-system.png" alt="Smart Home Pass System" />
+              <img src="water-level-indicator.jpeg" alt="Water Level Indicator" loading="lazy" />
             </div>
             <div class="card-body">
-              <h3>Smart Home Pass System</h3>
+              <h3>Water Level Indicator (BJT-Based)</h3>
               <p>
-                Developed a secure hostel outpass system with approval workflow and tracking, improving
-                visibility, control, and user convenience in a real institutional setting.
-              </p>
-              <div class="badge-row">
-                <span class="badge">System Design</span>
-                <span class="badge">Workflow Logic</span>
-                <span class="badge">Tracking</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card glass reveal">
-            <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="home-automation-system.jpeg" alt="Home Automation System" />
-            </div>
-            <div class="card-body">
-              <h3>Home Automation System</h3>
-              <p>
-                Created a remote-control electrical automation system that enables smarter device operation
-                using embedded control and practical home-focused engineering.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Automation</span>
-                <span class="badge">Embedded Systems</span>
-                <span class="badge">IoT Concepts</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card glass reveal">
-            <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="water-level-indicator.jpeg" alt="Water Level Indicator" />
-            </div>
-            <div class="card-body">
-              <h3>Water Level Indicator (BJT Based)</h3>
-              <p>
-                Built a BJT-based water level detection system for automatic monitoring and control, focusing
-                on simple, reliable, and cost-effective circuit implementation.
+                A BJT-based water level detection circuit for automatic monitoring, built for simple and
+                cost-effective reliability.
               </p>
               <div class="badge-row">
                 <span class="badge">BJT Circuit</span>
-                <span class="badge">Water Monitoring</span>
+                <span class="badge">Monitoring</span>
                 <span class="badge">Control System</span>
               </div>
               <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <!-- Replace this image with your real project photo -->
-              <img src="e-yantra-crop-drop-bot.jpeg" alt="E-Yantra Crop Drop Bot" />
+              <img src="e-yantra-crop-drop-bot.jpeg" alt="E-Yantra Crop Drop Bot" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>E-Yantra Crop Drop Bot</h3>
               <p>
-                Developed an autonomous crop drop robot for precision task execution, combining robotic
-                control, navigation logic, and reliable task handling.
+                An autonomous crop-drop robot for precision task execution, combining navigation logic with
+                reliable task handling — built for the IIT Bombay E-Yantra competition.
               </p>
               <div class="badge-row">
                 <span class="badge">E-Yantra</span>
@@ -1170,15 +1458,15 @@
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <img src="mini-drone-3d-design.png" alt="Mini Drone 3D Design" />
+              <img src="mini-drone-3d-design.png" alt="Mini Drone 3D Design" loading="lazy" />
             </div>
             <div class="card-body">
               <h3>Mini Drone 3D Design</h3>
               <p>
-                Designed a lightweight mini drone frame with tapered ends and an aerodynamic form, keeping
-                the total weight under half of the available thrust for better lift efficiency and stability.
+                A lightweight mini drone frame with a tapered, aerodynamic form, keeping total weight under
+                half of available thrust for better lift efficiency and stability.
               </p>
               <div class="badge-row">
                 <span class="badge">Fusion 360</span>
@@ -1189,15 +1477,15 @@
             </div>
           </article>
 
-          <article class="project-card glass reveal">
+          <article class="project-card surface reveal">
             <div class="card-image">
-              <img src="all-in-one-pcb.jpeg" alt="All In One PCB" />
+              <img src="all-in-one-pcb.jpeg" alt="All In One PCB" loading="lazy" />
             </div>
             <div class="card-body">
-              <h3>All In One PCB</h3>
+              <h3>All-In-One PCB Platform</h3>
               <p>
-                Designed a versatile KiCad PCB platform for multiple car bots including line follower, maze
-                solver, self-balancing, Wi-Fi controlled, and Bluetooth controlled robots in a single board design.
+                A versatile KiCad PCB platform supporting multiple robot builds — line follower, maze solver,
+                self-balancing, Wi-Fi controlled, and Bluetooth controlled — on a single board design.
               </p>
               <div class="badge-row">
                 <span class="badge">KiCad</span>
@@ -1217,12 +1505,12 @@
           <div class="kicker">Skills</div>
           <h2 class="section-title">Tools, technical strengths, and engineering foundations</h2>
           <p class="section-subtitle">
-            Structured into clean categories so the section feels premium, professional, and easy to maintain.
+            Organized by category to keep the picture clear as it grows.
           </p>
         </div>
 
         <div class="skills-grid">
-          <article class="skill-group glass reveal">
+          <article class="skill-group surface reveal">
             <h3><span>01</span>Software Tools</h3>
             <div class="skill-pills">
               <span>Fusion 360</span>
@@ -1231,8 +1519,6 @@
               <span>STM Cube IDE</span>
               <span>Arduino IDE</span>
               <span>VS Code</span>
-              <span>ChatGPT</span>
-              <span>Claude</span>
               <span>KiCad</span>
               <span>AutoCAD</span>
               <span>LTSpice</span>
@@ -1240,169 +1526,119 @@
             </div>
           </article>
 
-          <article class="skill-group glass reveal">
+          <article class="skill-group surface reveal">
             <h3><span>02</span>Technical Skills</h3>
             <div class="skill-pills">
-              <span>PCB Designing</span>
-              <span>3D Designing</span>
+              <span>PCB Design &amp; Fabrication</span>
+              <span>3D Design</span>
               <span>3D Printing</span>
               <span>Robotics</span>
               <span>Soldering</span>
               <span>Welding</span>
-              <span>Coding</span>
             </div>
           </article>
 
-          <article class="skill-group glass reveal">
+          <article class="skill-group surface reveal">
             <h3><span>03</span>Microcontrollers / Processors</h3>
             <div class="skill-pills">
               <span>Arduino UNO</span>
-              <span>8085</span>
-              <span>8051</span>
               <span>ESP32</span>
-              <span>STM Blue Pill</span>
-              <span>STM Nucleo Board</span>
+              <span>STM32</span>
+              <span>8051</span>
+              <span>8085</span>
             </div>
           </article>
 
-          <article class="skill-group glass reveal">
+          <article class="skill-group surface reveal">
             <h3><span>04</span>Programming</h3>
             <div class="skill-pills">
               <span>C++</span>
               <span>Python</span>
               <span>Embedded C</span>
-              <span>Assembly Language</span>
+              <span>Assembly</span>
+              <span>JavaScript</span>
             </div>
           </article>
 
-          <article class="skill-group glass reveal">
-            <h3><span>05</span>Algorithms</h3>
+          <article class="skill-group surface reveal">
+            <h3><span>05</span>Web &amp; Product Stack</h3>
+            <div class="skill-pills">
+              <span>React</span>
+              <span>Vite</span>
+              <span>Supabase</span>
+              <span>PostgreSQL</span>
+            </div>
+          </article>
+
+          <article class="skill-group surface reveal">
+            <h3><span>06</span>Algorithms</h3>
             <div class="skill-pills">
               <span>PID Control</span>
-              <span>LSRB</span>
               <span>Flood Fill</span>
+              <span>LSRB</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="activities" class="section">
+    <section id="leadership" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div class="kicker">Clubs & Activities</div>
-          <h2 class="section-title">Leadership, volunteering, and campus involvement</h2>
+          <div class="kicker">Leadership &amp; Involvement</div>
+          <h2 class="section-title">Leading and contributing beyond the workbench</h2>
           <p class="section-subtitle">
-            Beyond technical work, I actively contribute to student chapters, large-scale events, conferences, and performance culture.
+            Alongside technical work, I take on leadership and organizing roles across IEEE student chapters,
+            campus fests, and conferences.
           </p>
         </div>
 
+        <div class="leadership-highlights">
+          <article class="leadership-highlight reveal">
+            <span class="role-tag">Event Management Head</span>
+            <h3>IEEE PES Student Chapter</h3>
+            <p>
+              Lead event planning and on-ground execution for the IEEE Power &amp; Energy Society student
+              chapter — coordinating technical sessions and chapter-wide activities from concept through
+              delivery.
+            </p>
+          </article>
+
+          <article class="leadership-highlight reveal">
+            <span class="role-tag">Technical Member</span>
+            <h3>IEEE PELS &amp; IEEE RAS</h3>
+            <p>
+              Technical member of the IEEE Power Electronics Society (PELS) and Robotics &amp; Automation
+              Society (RAS) chapters, supporting technical content and execution for chapter and conference
+              activities.
+            </p>
+          </article>
+        </div>
+
         <div class="activities-grid">
-          <article class="activity-card glass reveal">
-            <div class="card-image">
-              <img src="ieee-pels.png" alt="IEEE PELS" />
-            </div>
-            <div class="card-body">
-              <h3>IEEE PELS</h3>
-              <p>
-                Event Management member of IEEE PELS, supporting planning, coordination, and smooth execution of technical and chapter activities.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Event Management</span>
-                <span class="badge">IEEE</span>
-                <span class="badge">PELS</span>
-              </div>
-            </div>
+          <article class="activity-card reveal">
+            <h3>Instincts — Cultural Fest</h3>
+            <p>Assistant Coordinator on the core team of SSN College of Engineering's cultural fest.</p>
           </article>
 
-          <article class="activity-card glass reveal">
-            <div class="card-image">
-              <img src="ieee-pes.jpeg" alt="IEEE PES" />
-            </div>
-            <div class="card-body">
-              <h3>IEEE PES</h3>
-              <p>
-                Event Management member of IEEE PES, involved in organizing sessions, technical events, and student engagement activities.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Event Management</span>
-                <span class="badge">IEEE</span>
-                <span class="badge">PES</span>
-              </div>
-            </div>
+          <article class="activity-card reveal">
+            <h3>INVENTE — Technical Fest</h3>
+            <p>Sponsorship Head handling outreach and partnerships for one of the college's major technical events.</p>
           </article>
 
-          <article class="activity-card glass reveal">
-            <div class="card-body">
-              <h3>Instincts - Cultural Fest</h3>
-              <p>
-                Assistant Coordinator of Instincts, the cultural fest of SSN College of Engineering, serving in the core team as a second-year student.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Assistant Coordinator</span>
-                <span class="badge">Core Team</span>
-                <span class="badge">Fest Management</span>
-              </div>
-            </div>
+          <article class="activity-card reveal">
+            <h3>IEEE &amp; International Conferences</h3>
+            <p>Volunteered across multiple IEEE events and international conferences, supporting operations and coordination.</p>
           </article>
 
-          <article class="activity-card glass reveal">
-            <div class="card-body">
-              <h3>INVENTE - Technical Fest</h3>
-              <p>
-                Served as Sponsorship Head for INVENTE, contributing to outreach, partnerships, and execution for one of the college's major technical events.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Sponsorship Head</span>
-                <span class="badge">Technical Fest</span>
-                <span class="badge">Leadership</span>
-              </div>
-            </div>
+          <article class="activity-card reveal">
+            <h3>Build Club, SSN</h3>
+            <p>Project team member contributing to hands-on engineering builds and collaborative development.</p>
           </article>
 
-          <article class="activity-card glass reveal">
-            <div class="card-body">
-              <h3>IEEE & International Conferences</h3>
-              <p>
-                Volunteered in multiple IEEE events and international conferences, supporting event operations, coordination, and participant experience.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Volunteer</span>
-                <span class="badge">Conferences</span>
-                <span class="badge">Coordination</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="activity-card glass reveal">
-            <div class="card-image">
-              <img src="build-club-ssn.jpg" alt="Build Club SSN" />
-            </div>
-            <div class="card-body">
-              <h3>Build Club, SSN</h3>
-              <p>
-                Part of the project team in Build Club, SSN, contributing to hands-on engineering builds, collaborative development, and practical innovation-focused work.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Project Team</span>
-                <span class="badge">Build Club</span>
-                <span class="badge">SSN</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="activity-card glass reveal">
-            <div class="card-body">
-              <h3>N2K Dance Club</h3>
-              <p>
-                Active dancer in the N2K dance club of the college, taking part in multiple performances and creative stage events.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Dance</span>
-                <span class="badge">Performances</span>
-                <span class="badge">Cultural Activities</span>
-              </div>
-            </div>
+          <article class="activity-card reveal">
+            <h3>N2K Dance Club</h3>
+            <p>Active dancer performing in multiple stage events and creative showcases.</p>
           </article>
         </div>
       </div>
@@ -1419,7 +1655,7 @@
         </div>
 
         <div class="contact-grid">
-          <div class="contact-card glass reveal">
+          <div class="contact-card surface reveal">
             <div class="contact-list">
               <a class="contact-item" href="mailto:avinash2410032@ssn.edu.in">
                 <span class="contact-icon">Mail</span>
@@ -1444,16 +1680,16 @@
             </div>
           </div>
 
-          <div class="contact-card glass reveal">
+          <div class="contact-card surface reveal">
             <div class="contact-note">
               <strong>Open to engineering opportunities</strong>
               <p>
-                I enjoy working on robotics, embedded products, hardware-software integration, and real-world
-                systems that move from concept to prototype.
+                I enjoy working on robotics, embedded products, hardware-software integration, and
+                full-stack systems that move from concept to prototype.
               </p>
               <ul>
                 <li>Available for project collaborations and internships</li>
-                <li>Interested in robotics, embedded systems, and product design roles</li>
+                <li>Interested in robotics, embedded systems, and product engineering roles</li>
                 <li>Happy to connect with teams building practical engineering solutions</li>
               </ul>
             </div>
@@ -1470,7 +1706,7 @@
   </footer>
 
   <script>
-    const roles = ["Robotics Engineer", "Embedded Developer", "Builder"];
+    const roles = ["Robotics Engineer", "Embedded Systems Developer", "PCB Designer", "Builder"];
     const typing = document.getElementById("typing-text");
     const navbar = document.getElementById("navbar");
     const menuToggle = document.getElementById("menuToggle");
@@ -1563,6 +1799,40 @@
     );
 
     document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    // Lazy-loaded demo video facade: click-to-load, supports local mp4 or YouTube embed
+    document.querySelectorAll(".media-slot").forEach((slot) => {
+      const playBtn = slot.querySelector(".play-btn");
+      if (!playBtn) return;
+
+      playBtn.addEventListener("click", () => {
+        const youtubeId = slot.dataset.youtubeId;
+        const videoSrc = slot.dataset.videoSrc;
+
+        if (youtubeId) {
+          slot.innerHTML =
+            '<iframe src="https://www.youtube-nocookie.com/embed/' +
+            youtubeId +
+            '?autoplay=1" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy" allowfullscreen></iframe>';
+          return;
+        }
+
+        if (videoSrc) {
+          const video = document.createElement("video");
+          video.src = videoSrc;
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+
+          video.addEventListener("error", () => {
+            slot.innerHTML = '<div class="media-fallback">Demo video coming soon</div>';
+          });
+
+          slot.innerHTML = "";
+          slot.appendChild(video);
+        }
+      });
+    });
   </script>
 </body>
 </html>

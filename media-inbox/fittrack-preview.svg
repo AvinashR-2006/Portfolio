@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="FitTrack screenshot placeholder">
+  <rect width="640" height="400" fill="#f1ece0"/>
+  <rect x="40" y="40" width="560" height="60" rx="10" fill="#dfd9c9"/>
+  <rect x="40" y="120" width="260" height="240" rx="10" fill="#dfd9c9"/>
+  <rect x="320" y="120" width="280" height="110" rx="10" fill="#dfd9c9"/>
+  <rect x="320" y="250" width="280" height="110" rx="10" fill="#dfd9c9"/>
+  <text x="320" y="385" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#6b6459">Add fittrack-preview.jpg here</text>
+</svg>

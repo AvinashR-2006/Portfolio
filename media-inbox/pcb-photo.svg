@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="PCB photo placeholder">
+  <rect width="640" height="400" fill="#f1ece0"/>
+  <rect x="120" y="60" width="400" height="280" rx="14" fill="#dfd9c9"/>
+  <circle cx="170" cy="110" r="10" fill="#c8c0aa"/>
+  <circle cx="470" cy="110" r="10" fill="#c8c0aa"/>
+  <circle cx="170" cy="290" r="10" fill="#c8c0aa"/>
+  <circle cx="470" cy="290" r="10" fill="#c8c0aa"/>
+  <rect x="220" y="150" width="200" height="100" rx="6" fill="#c8c0aa"/>
+  <text x="320" y="372" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#6b6459">Add pcb-photo.jpg here</text>
+</svg>
