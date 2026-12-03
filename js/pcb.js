@@ -28,13 +28,10 @@ if (svg && section) {
     { key: 'maze', short: 'Maze solver', title: 'Maze solver board',
       use: 'Controller board for my maze-solving robot. Same family as the line follower board, with two six-pin JST connectors and five sensor sockets.',
       facts: [['Brain', 'ESP32 DevKit V1'], ['Motors', 'ROB-14450 motor driver module'], ['Power', 'Mini360 buck converter, toggle switch'], ['Connectors', '2 × JST-XH 6-pin, 5 × 5-pin sockets']],
-      checks: [], href: '', cta: '' },
-    { key: 'ir', short: 'IR sensor', title: 'IR proximity sensor',
-      use: 'A small obstacle-detection module: infrared emitters, a photodiode and a comparator, with a trimmer to set how close counts as close.',
-      facts: [['Detects', '2 IR LEDs and a photodiode'], ['Compares', 'LM358 op-amp (DIP-8)'], ['Tuning', 'Trimmer potentiometer'], ['Output', '3-pin header']],
-      checks: [], href: '', cta: '' },
+      checks: [], href: '', cta: '' }
   ];
   const N = BOARDS.length;
+  const shot = $('b-shot');
   const cache = {}; let idx = -1, lines = [], routed = -1, drawing = 0;
 
   dots.innerHTML = BOARDS.map((b, i) => `<li><button type="button" data-i="${i}">${b.short}</button></li>`).join('');
@@ -130,6 +127,7 @@ if (svg && section) {
     const st = stats(b, d).concat(b.checks);
     checks.innerHTML = st.map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('');
     link.textContent = b.cta; link.href = b.href || '#';
+    shot.src = `img/boards/${b.key}.webp`; shot.alt = `KiCad screenshot of the ${b.title.toLowerCase()} layout`;
     requestAnimationFrame(() => info.classList.remove('swap'));
     update(true);
   }
@@ -141,8 +139,10 @@ if (svg && section) {
   function update(force) {
     const p = progress(), pos = p * N, i = Math.min(N - 1, Math.floor(pos)), u = pos - i;
     if (i !== idx) { select(i); return; }
-    const r = reduce ? 1 : Math.min(1, u / 0.62);
+    const r = reduce ? 1 : Math.min(1, u / 0.48);
     if (force || Math.abs(r - routed) > 0.002) { routed = r; setRoute(r); }
+    const f = reduce ? (u > 0.5 ? 1 : 0) : Math.min(1, Math.max(0, (u - 0.52) / 0.14));
+    shot.style.opacity = f; svg.style.opacity = 1 - f;
   }
 
   let ticking = false;

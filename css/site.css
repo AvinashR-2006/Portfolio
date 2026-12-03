@@ -329,3 +329,10 @@ h1,h2{text-wrap:balance}
 
 .media.two{grid-template-columns:1fr 1fr}
 @media (max-width:860px){.media.two{grid-template-columns:1fr}}
+
+.pcb-view{position:relative;aspect-ratio:1/0.92;display:grid;place-items:center}
+.pcb-view svg,.pcb-view img{grid-area:1/1;width:100%;height:100%;object-fit:contain;max-height:none}
+.pcb-view img{opacity:0;border-radius:8px;background:#020b14}
+.legend .sub{margin-left:auto;color:var(--accent)}
+.boards{height:500svh}
+@media (max-width:860px){.boards{height:460svh}.pcb-view{aspect-ratio:1/0.8}.legend .sub{display:none}}
