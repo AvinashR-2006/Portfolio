@@ -1,1857 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Avinash R | Robotics &amp; Embedded Systems Engineer</title>
-  <meta
-    name="description"
-    content="Avinash R — EEE undergraduate at SSN College of Engineering building robotics, embedded systems, PCBs, and full-stack products. Explore projects including FitTrack, Pharma ERP, and a custom-fabricated line-follower PCB."
-  />
-  <meta name="keywords" content="Avinash R, robotics engineer, embedded systems, PCB design, EEE student, SSN College of Engineering, FitTrack, Pharma ERP, IEEE PES, IEEE PELS" />
-  <meta name="author" content="Avinash R" />
-  <link rel="canonical" href="https://avinashr-2006.github.io/Portfolio/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Avinash R | Robotics & Embedded Systems Engineer" />
-  <meta property="og:description" content="EEE undergraduate building robotics, embedded systems, PCBs, and full-stack products. Explore FitTrack, Pharma ERP, and a custom-fabricated line-follower PCB." />
-  <meta property="og:url" content="https://avinashr-2006.github.io/Portfolio/" />
-  <meta property="og:image" content="https://avinashr-2006.github.io/Portfolio/media-inbox/profile-photo.jpg" />
-  <meta property="og:site_name" content="Avinash R — Portfolio" />
-
-  <!-- Twitter card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Avinash R | Robotics & Embedded Systems Engineer" />
-  <meta name="twitter:description" content="EEE undergraduate building robotics, embedded systems, PCBs, and full-stack products." />
-  <meta name="twitter:image" content="https://avinashr-2006.github.io/Portfolio/media-inbox/profile-photo.jpg" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <style>
-    :root {
-      --bg: #f8f5ec;
-      --bg-soft: #f1ebdc;
-      --surface: #fffdf8;
-      --text: #2a2823;
-      --muted: #6f6858;
-      --line: #e2dac2;
-      --accent: #1f6f64;
-      --accent-dark: #154e46;
-      --accent-soft: rgba(31, 111, 100, 0.1);
-      --shadow: 0 20px 48px rgba(42, 40, 35, 0.08);
-      --radius: 20px;
-      --radius-sm: 12px;
-      --max-width: 1180px;
-      --serif: "Fraunces", "Georgia", serif;
-      --sans: "Inter", sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--sans);
-      color: var(--text);
-      background: var(--bg);
-      min-height: 100vh;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .container {
-      width: min(calc(100% - 2rem), var(--max-width));
-      margin: 0 auto;
-    }
-
-    .section {
-      padding: 96px 0;
-    }
-
-    .surface {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Nav */
-    .nav-shell {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding-top: 18px;
-    }
-
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      padding: 14px 22px;
-      border-radius: 999px;
-      background: rgba(248, 245, 236, 0.86);
-      backdrop-filter: blur(10px);
-    }
-
-    .brand {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      position: relative;
-      font-size: 0.94rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 100%;
-      height: 2px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .menu-toggle span {
-      width: 18px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 999px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: calc(100vh - 100px);
-      display: flex;
-      align-items: center;
-      padding: 86px 0 60px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(31, 111, 100, 0.22);
-      color: var(--accent-dark);
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero-name {
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
-      line-height: 1.02;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-
-    .hero-name span {
-      color: var(--accent);
-    }
-
-    .hero-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .typing-line {
-      min-height: 30px;
-      color: var(--accent-dark);
-      font-weight: 600;
-      font-family: var(--serif);
-      font-style: italic;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-    }
-
-    .hero-tagline {
-      margin-bottom: 10px;
-    }
-
-    .hero-description {
-      margin-bottom: 30px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 24px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      color: #fff;
-      background: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      box-shadow: 0 14px 28px rgba(31, 111, 100, 0.28);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent-dark);
-    }
-
-    .btn-buy {
-      color: #fff;
-      background: var(--accent-dark);
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    .btn-buy:hover {
-      background: var(--accent);
-    }
-
-    .buy-alt {
-      display: block;
-      margin-top: 8px;
-      font-size: 0.82rem;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .buy-alt a {
-      color: var(--accent-dark);
-      text-decoration: underline;
-    }
-
-    .btn-card {
-      width: 100%;
-      margin-top: auto;
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-
-    .btn-card:hover {
-      border-color: var(--accent);
-      color: var(--accent-dark);
-    }
-
-    /* Hero photo */
-    .hero-photo-wrap {
-      position: relative;
-      justify-self: end;
-      width: min(320px, 80%);
-    }
-
-    .hero-photo-frame {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      aspect-ratio: 4 / 5;
-      background: var(--bg-soft);
-      transform: rotate(-1.5deg);
-    }
-
-    .hero-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-photo-tag {
-      position: absolute;
-      bottom: -16px;
-      left: -22px;
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      transform: rotate(2deg);
-    }
-
-    .hero-photo-tag strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.05rem;
-    }
-
-    .hero-photo-tag span {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .stat {
-      padding: 16px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .stat strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      color: var(--accent-dark);
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Section heads */
-    .section-head {
-      margin-bottom: 40px;
-      max-width: 760px;
-    }
-
-    .kicker {
-      display: inline-block;
-      color: var(--accent-dark);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.8rem;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: clamp(1.9rem, 2vw + 1.2rem, 2.8rem);
-      line-height: 1.12;
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-    }
-
-    /* About */
-    .about-card {
-      padding: 40px;
-      border-radius: var(--radius);
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-    }
-
-    .about-card p + p {
-      margin-top: 16px;
-    }
-
-    .about-card p {
-      color: var(--muted);
-    }
-
-    .about-pull {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      color: var(--text);
-      border-left: 3px solid var(--accent);
-      padding-left: 20px;
-      align-self: start;
-    }
-
-    /* Education */
-    .education-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .edu-card {
-      padding: 28px;
-      border-radius: var(--radius);
-    }
-
-    .edu-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .edu-card p {
-      color: var(--muted);
-    }
-
-    /* Achievements */
-    .achievement-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .achievement-item {
-      padding: 20px 24px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .achievement-item:hover {
-      transform: translateX(4px);
-      border-color: var(--accent);
-    }
-
-    .achievement-item strong {
-      display: block;
-      color: var(--text);
-      margin-bottom: 4px;
-      font-family: var(--serif);
-      font-size: 1.05rem;
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
-
-    .project-card {
-      overflow: hidden;
-      border-radius: var(--radius);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 26px 54px rgba(42, 40, 35, 0.12);
-    }
-
-    .project-card.featured {
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-    }
-
-    .project-card.featured:hover {
-      transform: none;
-    }
-
-    .card-image {
-      aspect-ratio: 16 / 10;
-      min-height: 200px;
-      overflow: hidden;
-      background: var(--bg-soft);
-      position: relative;
-    }
-
-    .project-card.featured .card-image {
-      aspect-ratio: auto;
-      height: 100%;
-    }
-
-    .card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .project-card:hover .card-image img {
-      transform: scale(1.05);
-    }
-
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 26px;
-      height: 100%;
-    }
-
-    .card-body h3 {
-      font-size: 1.25rem;
-    }
-
-    .card-body p {
-      color: var(--muted);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      border: 1px solid rgba(31, 111, 100, 0.18);
-    }
-
-    .card-links {
-      display: flex;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .card-links .btn {
-      flex: 1;
-      padding: 11px 16px;
-      font-size: 0.9rem;
-    }
-
-    /* Media slot (video facade) */
-    .media-slot {
-      position: relative;
-    }
-
-    .play-btn {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 253, 248, 0.92);
-      color: var(--accent-dark);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 24px rgba(42, 40, 35, 0.2);
-      transition: transform 0.2s ease;
-    }
-
-    .play-btn:hover {
-      transform: scale(1.08);
-    }
-
-    .media-slot video,
-    .media-slot iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: none;
-      display: block;
-    }
-
-    .media-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(42, 40, 35, 0.55);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-align: center;
-      padding: 12px;
-    }
-
-    /* PCB card */
-    .pcb-card {
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-bottom: 28px;
-    }
-
-    .pcb-media {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-    }
-
-    .pcb-media .card-image {
-      aspect-ratio: auto;
-      min-height: 220px;
-    }
-
-    .pcb-body {
-      padding: 34px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .pcb-body p {
-      color: var(--muted);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .skill-group {
-      padding: 28px;
-      border-radius: var(--radius);
-    }
-
-    .skill-group h3 {
-      margin-bottom: 16px;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .skill-group h3 span {
-      color: var(--accent);
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill-pills span {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      color: var(--text);
-      background: var(--bg-soft);
-      border: 1px solid var(--line);
-    }
-
-    /* Leadership */
-    .leadership-highlights {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .leadership-highlight {
-      padding: 30px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      position: relative;
-    }
-
-    .leadership-highlight .role-tag {
-      display: inline-block;
-      color: var(--accent-dark);
-      background: var(--accent-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 14px;
-    }
-
-    .leadership-highlight h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .leadership-highlight p {
-      color: var(--muted);
-    }
-
-    .activities-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .activity-card {
-      padding: 22px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .activity-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .activity-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 8px;
-    }
-
-    .activity-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 24px;
-    }
-
-    .contact-card {
-      padding: 32px;
-      border-radius: var(--radius);
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .contact-item:hover {
-      border-color: var(--accent);
-      transform: translateX(4px);
-    }
-
-    .contact-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .contact-note {
-      display: grid;
-      gap: 16px;
-    }
-
-    .contact-note strong {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-    }
-
-    .contact-note p {
-      color: var(--muted);
-    }
-
-    .contact-note ul {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .contact-note li {
-      padding-left: 18px;
-      position: relative;
-      color: var(--muted);
-    }
-
-    .contact-note li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    footer {
-      padding: 30px 0 56px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 1060px) {
-      .hero-grid,
-      .about-card,
-      .education-grid,
-      .projects-grid,
-      .skills-grid,
-      .contact-grid,
-      .leadership-highlights {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card.featured {
-        grid-column: span 1;
-        grid-template-columns: 1fr;
-      }
-
-      .pcb-card {
-        grid-template-columns: 1fr;
-      }
-
-      .pcb-media {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-      }
-
-      .hero-photo-wrap {
-        justify-self: start;
-        margin-top: 10px;
-      }
-
-      .activities-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      .section {
-        padding: 68px 0;
-      }
-
-      .nav-shell {
-        padding-top: 10px;
-      }
-
-      .navbar {
-        flex-wrap: wrap;
-        border-radius: 20px;
-        padding: 10px 14px;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        display: none;
-        width: 100%;
-        padding-top: 10px;
-        gap: 8px;
-        border-top: 1px solid var(--line);
-      }
-
-      .navbar.menu-open .nav-links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .navbar.menu-open .menu-toggle span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-      }
-
-      .navbar.menu-open .menu-toggle span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .navbar.menu-open .menu-toggle span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
-      }
-
-      .hero {
-        min-height: auto;
-        padding-top: 40px;
-      }
-
-      .about-card {
-        padding: 26px;
-      }
-
-      .activities-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .pcb-media {
-        grid-template-columns: 1fr;
-      }
-
-      .pcb-body {
-        padding: 26px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avinash R · Embedded systems, robots and the boards under them</title>
+<meta name="description" content="Avinash R, third-year electrical engineering student at SSN College of Engineering. PCBs designed in KiCad, mechanisms in Fusion 360, robots in ROS 2, and ESP32 firmware for IoT. Looking for a robotics or embedded internship.">
+<meta name="theme-color" content="#0B1D18">
+<meta property="og:title" content="Avinash R · Embedded systems, robots and the boards under them">
+<meta property="og:description" content="KiCad boards, Fusion 360 CAD, ROS 2 robots and ESP32 firmware.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
 </head>
 <body>
-  <!--
-    EDITABLE AREAS
-    1. Hero text, photo, and resume link
-    2. About section content
-    3. Education details
-    4. Project cards, images, videos, and links
-    5. Skills and contact information
-    Drop real photos/videos into /media-inbox using the filenames listed in media-inbox/README.md
-    and they will automatically replace the placeholder graphics.
-  -->
+<a href="#work" class="skip">Skip to work</a>
 
-  <div class="nav-shell">
-    <div class="container">
-      <nav class="navbar surface" id="navbar">
-        <a href="#home" class="brand">Avinash R</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" type="button">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </div>
+<div id="stage" aria-hidden="true"><div id="stage-label"></div></div>
 
-  <header id="home" class="hero">
-    <div class="container hero-grid">
-      <div class="reveal">
-        <div class="eyebrow">EEE Undergraduate · SSN College of Engineering</div>
-        <h1 class="hero-name">Avinash R</h1>
-        <p class="hero-title">Robotics &amp; Embedded Systems Engineer</p>
-        <div class="typing-line">
-          <span id="typing-text"></span>
-          <span>|</span>
-        </div>
-        <p class="hero-tagline">
-          I build intelligent systems that sit at the intersection of hardware and software.
-        </p>
-        <p class="hero-description">
-          From custom-fabricated PCBs and autonomous robots to full-stack products like FitTrack and a
-          pharmaceutical ERP, I turn ideas into working engineering solutions.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">View Projects</a>
-          <a class="btn btn-secondary" href="avinash_resume.pdf" target="_blank" rel="noreferrer">
-            Download Resume
-          </a>
-        </div>
+<header class="top">
+  <a class="mark" href="#top" aria-label="Avinash R, top of page">Avinash R</a>
+  <nav aria-label="Sections">
+    <a href="#work">Robots</a>
+    <a href="#boards">Boards</a>
+    <a href="#iot">IoT</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>2nd Year</strong>
-            <span>BE EEE at SSN College of Engineering</span>
-          </div>
-          <div class="stat">
-            <strong>13+</strong>
-            <span>Engineering &amp; product-focused projects</span>
-          </div>
-        </div>
-      </div>
+<main id="top">
 
-      <div class="hero-photo-wrap reveal">
-        <div class="hero-photo-frame">
-          <img
-            src="media-inbox/profile-photo.jpg"
-            onerror="this.onerror=null;this.src='media-inbox/profile-photo.svg'"
-            alt="Avinash R"
-            loading="lazy"
-          />
-        </div>
-        <div class="hero-photo-tag surface">
-          <strong>Avinash R</strong>
-          <span>Robotics · Embedded · Product</span>
-        </div>
+  <!-- HERO: about me -->
+  <section class="chapter hero" data-model="none" data-label="Embedded · Robotics" aria-labelledby="h-hero">
+    <div class="col">
+      <p class="eyebrow rv"><span>Avinash R</span><span>SSN College of Engineering</span><span>EEE, third year</span></p>
+      <h1 id="h-hero" class="rv">I build the board, the firmware and the <em>robot around it.</em></h1>
+      <p class="lede rv" style="margin-top:26px">Electrical engineering student in Chennai. I draw schematics and route PCBs in KiCad, model parts in Fusion 360, write ROS 2 and ESP32 code, and test things in simulation before they meet a battery. I'm looking for a robotics or embedded internship.</p>
+      <ul class="tools rv" aria-label="Tools I work with">
+        <li><img src="img/logos/kicad.svg" alt="" width="20" height="20">KiCad</li>
+        <li><img src="img/fusion360.svg" alt="" width="20" height="20">Fusion 360</li>
+        <li><img src="img/logos/ros.svg" alt="" width="20" height="20">ROS 2</li>
+        <li><img src="img/logos/espressif.svg" alt="" width="20" height="20">ESP32</li>
+      </ul>
+      <div class="actions rv">
+        <a class="btn primary" href="resume.pdf" download>Download resume</a>
+        <a class="btn" href="mailto:avinashkrishna.r.2006@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/AvinashR-2006" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </header>
+    <div class="hero-art rv" aria-hidden="true"><svg id="hero-pcb" class="pcbs"></svg><span class="cap">My flight controller, from its KiCad file</span></div>
+    <div class="hint" aria-hidden="true"><i></i>Scroll</div>
+  </section>
 
-  <main>
-    <section id="about" class="section">
-      <div class="container">
-        <div class="about-card surface reveal">
-          <div>
-            <div class="kicker">About Me</div>
-            <h2 class="section-title">Building at the intersection of hardware and software</h2>
-            <p>
-              I'm a second-year Electrical and Electronics Engineering student at SSN College of Engineering,
-              focused on building intelligent systems that combine hardware and software.
-            </p>
-            <p>
-              My work spans autonomous robots, embedded systems, custom-fabricated PCBs, and full-stack
-              software products — from a foldable electric scooter to a production-grade pharmaceutical ERP.
-              I enjoy taking ideas from concept to a working, testable build.
-            </p>
+  <!-- BUNNI -->
+  <section class="chapter" id="work" data-model="bunni" data-label="Bunni · ROS 2" aria-labelledby="h-bunni">
+    <div class="col">
+      <p class="eyebrow rv"><span>Simulation</span><span>MuJoCo</span><span>ROS 2 Humble</span></p>
+      <h2 id="h-bunni" class="rv">Bunni follows you, and <em>hops</em> over small obstacles.</h2>
+      <p class="lede rv">A two-wheeled robot on spring-loaded legs. It follows a person around a home, hops obstacles up to about 15 cm, climbs ramps and detours around furniture, using only sensors that fit on a small board. Simulation so far, hardware next.</p>
+
+      <div class="media rv">
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" aria-label="Simulated Bunni robot following a person through a home"><source src="video/bunni-follow.mp4" type="video/mp4"></video>
+          <figcaption>Bunni following a person in the home simulation</figcaption>
+        </figure>
+      </div>
+
+      <dl class="facts rv">
+        <div><dt>Balance</dt><dd>LQR controller at 1 kHz with a jump state machine.</dd></div>
+        <div><dt>Sees</dt><dd>Wide camera, 8×8 time-of-flight sensor, IMU, wheel encoders.</dd></div>
+        <div><dt>Decides</dt><dd>20 Hz behavior tree with A* detours, jump gating and ramp run-ups.</dd></div>
+        <div><dt>Tested</dt><dd>An 8-scenario suite, then a randomized sweep with sensor noise.</dd></div>
+      </dl>
+
+      <div class="panel ros rv">
+        <h3><img src="img/logos/ros.svg" alt="" width="18" height="18">Now running as three ROS 2 nodes</h3>
+        <ol class="nodes" aria-label="Node graph">
+          <li><b>sim_node</b><span>MuJoCo physics</span></li>
+          <li><b>perception_node</b><span>Person tracking, ToF and camera fusion</span></li>
+          <li><b>behavior_node</b><span>Behavior tree</span></li>
+        </ol>
+        <p class="note">Custom messages for sensor frames, perception and commands. The sim waits for each command before stepping, so runs are repeatable on any machine, and they match the standalone runner. Swap <i>sim_node</i> for a real robot driver and the other two don't change. Inspect it all in rviz2, rqt and ros2 bag.</p>
+      </div>
+
+      <div class="panel results rv">
+        <h3>Test results, 2 December 2026</h3>
+        <div class="big-row"><b>8 / 8</b><span>nominal scenarios</span></div>
+        <div class="meter"><i style="--w:100%"></i></div>
+        <div class="big-row"><b>15 / 30</b><span>randomized episodes</span></div>
+        <div class="meter"><i style="--w:50%"></i></div>
+        <div class="scn" id="scn" aria-label="Randomized results per scenario"></div>
+        <p class="note"><b>Next:</b> reach 95% over 200+ randomized episodes, then bring-up on the real robot. Code is in a private repository; I'm happy to walk through it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROVER -->
+  <section class="chapter" id="rover" data-model="none" data-label="Rover · ROS 2" aria-labelledby="h-rover">
+    <div class="col">
+      <p class="eyebrow rv"><span>Hardware</span><span>ROS 2 Jazzy</span><span>Raspberry Pi 5</span></p>
+      <h2 id="h-rover" class="rv">A rover that maps a room, then drives to <em>a point you click.</em></h2>
+      <p class="lede rv">Six-wheel UGV02 chassis, an LD19 LiDAR, SLAM Toolbox for the map, AMCL to find itself in it, and Nav2 with the MPPI controller to get from A to B.</p>
+      <p class="rv muted">Skid-steer wheels slip, and on turns the encoders can be off by up to 40%. I wrote the base driver to take rotation from the calibrated gyro instead, and tuned Nav2 to hold 10 to 20 Hz on the Pi without throttling.</p>
+      <ul class="tools rv" aria-label="Rover stack">
+        <li><img src="img/logos/ros.svg" alt="" width="20" height="20">ROS 2</li>
+        <li><img src="img/logos/raspberrypi.svg" alt="" width="20" height="20">Raspberry Pi 5</li>
+        <li><img src="img/logos/ubuntu.svg" alt="" width="20" height="20">Ubuntu</li>
+      </ul>
+      <a class="link rv" href="https://github.com/AvinashR-2006/Autonomous-Mobile-Robot-AMR-" target="_blank" rel="noopener">Read the full build guide on GitHub →</a>
+    </div>
+    <div class="aside rv">
+      <figure class="spin" id="spin">
+        <div class="spin-stage"><img src="img/ugv02.png" alt="Waveshare UGV02 six-wheel rover chassis" width="899" height="507"></div>
+        <figcaption>Waveshare UGV02 chassis · move your pointer over it</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="img/rover-slam.jpg" aria-label="Recording of the rover building a 2D map in Foxglove"><source src="video/rover-mapping.mp4" type="video/mp4"></video>
+        <figcaption>Live SLAM mapping, viewed in Foxglove</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EYRC -->
+  <section class="chapter" id="eyrc" data-model="hola" data-label="e-Yantra · Team 4988" aria-labelledby="h-eyrc">
+    <div class="col">
+      <p class="eyebrow rv"><span>Team 4988</span><span>e-Yantra 2026–27</span><span>In progress</span></p>
+      <h2 id="h-eyrc" class="rv">Three holonomic robots, <em>one buried city.</em></h2>
+      <p class="lede rv">The brief: three robots sweep an arena, collect code fragments, and cooperate to push relics that no single robot can move.</p>
+      <div class="media two rv">
+        <figure><video autoplay muted loop playsinline preload="metadata" aria-label="Holonomic robots driving in the simulated arena"><source src="video/eyrc-sim.mp4" type="video/mp4"></video><figcaption>Stage 1, simulation</figcaption></figure>
+        <figure><video autoplay muted loop playsinline preload="metadata" aria-label="The physical arena and robots"><source src="video/eyrc-arena.mp4" type="video/mp4"></video><figcaption>Stage 2, the physical arena</figcaption></figure>
+      </div>
+      <dl class="facts rv">
+        <div><dt>Vision</dt><dd>Overhead camera with OpenCV to find the station funnels.</dd></div>
+        <div><dt>Motion</dt><dd>Inverse kinematics for the holonomic drive, a path planner and a path follower.</dd></div>
+        <div><dt>Stack</dt><dd>ROS 2 Humble and MuJoCo on Ubuntu 22.04, with MQTT and UDP between robots.</dd></div>
+      </dl>
+      <a class="link rv" href="https://github.com/AvinashR-2006/eyrc-hola-the-explorer-team4988" target="_blank" rel="noopener">Team repository →</a>
+    </div>
+  </section>
+
+  <!-- DRONE FRAME -->
+  <section class="chapter" id="drone" data-model="drone" aria-labelledby="h-drone">
+    <div class="col">
+      <p class="eyebrow rv"><span>CAD</span><span>Fusion 360</span></p>
+      <h2 id="h-drone" class="rv">A mini quadcopter frame, <em>modeled from scratch.</em></h2>
+      <p class="lede rv">A 73 mm frame built for a small brushless drone. This is the actual CAD file, so you can watch it turn as you scroll.</p>
+      <div class="badge rv"><img src="img/fusion360.svg" alt="" width="34" height="34"><span><b>Autodesk Fusion 360</b>Parametric sketches, bodies and assemblies; exported to STEP and STL for printing.</span></div>
+    </div>
+  </section>
+
+  <!-- BOARDS: pinned, one board per scroll step -->
+  <section class="boards" id="boards" data-model="none" data-label="Boards · KiCad" aria-label="PCB designs">
+    <div class="pin">
+      <div class="pin-in">
+        <div class="b-left">
+          <p class="eyebrow"><span>Electronics</span><span id="b-count">1 of 5</span></p>
+          <div class="kicad"><img src="img/logos/kicad.svg" alt="" width="44" height="44"><span><b>Designed in KiCad 9</b>Schematic, layout and routing. The traces on the right come straight from my <code>.kicad_pcb</code> files.</span></div>
+          <div id="b-info" aria-live="polite">
+            <h2 id="b-title"></h2>
+            <p class="use" id="b-use"></p>
+            <dl class="facts" id="b-facts"></dl>
           </div>
-          <p class="about-pull">
-            "I learn by building — solving problems hands-on and combining electronics, code, and
-            mechanical design into solutions that actually work."
-          </p>
+          <div class="checks" id="checks"></div>
+          <a class="link" id="b-link" href="https://github.com/AvinashR-2006/kicad-zero-error-pcb" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="b-right">
+          <div class="pcb-box">
+            <svg id="pcb" class="pcbs" role="img" aria-label="Traces of a PCB being routed, drawn from its KiCad file"></svg>
+            <div class="legend"><span><i class="f"></i>Top copper</span><span><i class="b"></i>Bottom copper</span></div>
+          </div>
+          <ol class="dots" id="b-dots" aria-label="Boards"></ol>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Education</div>
-          <h2 class="section-title">Academic background</h2>
-          <p class="section-subtitle">
-            A strong academic foundation supporting my work in electronics, robotics, embedded systems, and
-            product development.
-          </p>
-        </div>
-
-        <div class="education-grid">
-          <article class="edu-card surface reveal">
-            <h3>SSN College of Engineering</h3>
-            <p>Bachelor of Engineering, Electrical &amp; Electronics Engineering</p>
-            <p>2024 – Present</p>
-          </article>
-
-          <article class="edu-card surface reveal">
-            <h3>PSBB Millennium School, Gerugambakkam</h3>
-            <p>Class XII</p>
-            <p>92.2%</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="achievements" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Achievements</div>
-          <h2 class="section-title">Competition wins and recognitions</h2>
-          <p class="section-subtitle">
-            Competitive robotics results that reflect strong execution and problem-solving under pressure.
-          </p>
-        </div>
-
-        <div class="achievement-list">
-          <article class="achievement-item reveal">
-            <strong>1st Prize — Line Follower Robot</strong>
-            IIT Madras RoboRun
-          </article>
-
-          <article class="achievement-item reveal">
-            <strong>1st Prize — Line Follower Robot</strong>
-            CEG Kurukshetra
-          </article>
-
-          <article class="achievement-item reveal">
-            <strong>2nd Prize — Maze Navigator</strong>
-            REC Tittanium
-          </article>
-
-          <article class="achievement-item reveal">
-            <strong>Cleared Stage 2 — E-Yantra Robotics Competition</strong>
-            IIT Bombay
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Projects</div>
-          <h2 class="section-title">Project showcase</h2>
-          <p class="section-subtitle">
-            A selection of robotics, embedded, PCB, and full-stack product work built through hands-on
-            engineering.
-          </p>
-        </div>
-
-        <!-- Dedicated PCB project -->
-        <article class="pcb-card surface reveal">
-          <div class="pcb-media">
-            <div class="card-image">
-              <img
-                src="media-inbox/pcb-photo.jpg"
-                onerror="this.onerror=null;this.src='media-inbox/pcb-photo.svg'"
-                alt="Maze Solver Line Follower Robot custom PCB"
-                loading="lazy"
-              />
-            </div>
-            <div class="card-image">
-              <img
-                src="media-inbox/pcb-photo-2.jpg"
-                onerror="this.onerror=null;this.src='media-inbox/pcb-photo.svg'"
-                alt="Custom line-follower robot PCB, fabricated and assembled"
-                loading="lazy"
-              />
-            </div>
-          </div>
-          <div class="pcb-body">
-            <div class="kicker">Custom Hardware</div>
-            <h3 style="font-size:1.4rem;">Maze Solver Line Follower Robot — Custom PCB</h3>
-            <p>
-              Designed and fabricated a custom PCB from schematic to finished board for a maze-solving,
-              line-following robot. The board integrates motor drivers, sensor arrays, and microcontroller
-              circuitry into a single compact platform, taken through layout, fabrication, and assembly.
-            </p>
-            <div class="badge-row">
-              <span class="badge">KiCad</span>
-              <span class="badge">PCB Fabrication</span>
-              <span class="badge">Flood Fill</span>
-              <span class="badge">PID Control</span>
-            </div>
-            <!-- Swap this href to a payment link (e.g. Razorpay/Stripe) when ready. Primary opens Gmail web compose (works in any browser); the fallback below uses the visitor's own mail app. -->
-            <a
-              class="btn btn-buy"
-              data-buy-link-type="gmail"
-              target="_blank"
-              rel="noreferrer"
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=avinash2410032@ssn.edu.in&su=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F"
-            >
-              Buy this PCB
-            </a>
-            <span class="buy-alt">
-              Prefer your own email app?
-              <a href="mailto:avinash2410032@ssn.edu.in?subject=PCB%20Inquiry%3A%20Maze%20Solver%20Line%20Follower%20Robot&body=Hi%20Avinash%2C%0A%0AI%27m%20interested%20in%20the%20Maze%20Solver%20Line%20Follower%20Robot%20PCB.%20Could%20you%20share%20pricing%20and%20availability%3F">Email directly</a>
-            </span>
-          </div>
+  <!-- IOT -->
+  <section class="chapter wide" id="iot" data-model="none" data-label="IoT · ESP32" aria-labelledby="h-iot">
+    <div class="col">
+      <p class="eyebrow rv"><span>Firmware</span><span>ESP32</span><span>MQTT</span></p>
+      <h2 id="h-iot" class="rv">Devices that talk to <em>the cloud and to you.</em></h2>
+      <div class="cards rv">
+        <article class="card">
+          <h3>AC dashboard</h3>
+          <p>Controls and monitors an air conditioner from a phone. Four DS18B20 thermostat probes, a DHT22 for room temperature and humidity, a 20×4 LCD, PWM fan speed, and two relays for power and compressor. Setup happens from a QR code, then a hosted dashboard talks to the ESP32 over HiveMQ.</p>
+          <ul class="chips"><li>ESP32</li><li>MQTT</li><li>LittleFS</li><li>PlatformIO</li></ul>
+          <a class="link sm" href="https://github.com/AvinashR-2006/AC-Dashboard" target="_blank" rel="noopener">Source →</a>
         </article>
-
-        <div class="projects-grid">
-          <!-- FitTrack -->
-          <article class="project-card featured surface reveal">
-            <div class="card-image media-slot" data-video-src="media-inbox/fittrack-demo.mp4" data-youtube-id="">
-              <img
-                src="media-inbox/fittrack-preview.jpg"
-                onerror="this.onerror=null;this.src='media-inbox/fittrack-preview.svg'"
-                alt="FitTrack app preview"
-                loading="lazy"
-              />
-              <button class="play-btn" type="button" aria-label="Play FitTrack demo video">&#9658;</button>
-            </div>
-            <div class="card-body">
-              <h3>FitTrack</h3>
-              <p>
-                A fitness and nutrition tracker that combines meal logging and workout tracking in a single
-                flow, so users can monitor calorie targets and training progress without switching apps.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Full-Stack</span>
-                <span class="badge">Nutrition Tracking</span>
-                <span class="badge">Workout Logging</span>
-              </div>
-              <div class="card-links">
-                <a class="btn btn-secondary" href="https://fittrack-phi-ecru.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
-                <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pharma ERP -->
-          <article class="project-card featured surface reveal">
-            <div class="card-image media-slot" data-video-src="media-inbox/pharma-erp-demo.mp4" data-youtube-id="">
-              <img
-                src="media-inbox/pharma-erp-preview.jpg"
-                onerror="this.onerror=null;this.src='media-inbox/pharma-erp-preview.svg'"
-                alt="Pharma ERP application preview"
-                loading="lazy"
-              />
-              <button class="play-btn" type="button" aria-label="Play Pharma ERP demo video">&#9658;</button>
-            </div>
-            <div class="card-body">
-              <h3>SAAR Pharma ERP</h3>
-              <p>
-                A cloud-based, GxP-aware manufacturing ERP for small-to-mid-size pharmaceutical manufacturers —
-                covering inward, quality control, production, batch release, orders and despatch, inventory,
-                and compliance with an immutable, database-level audit trail.
-              </p>
-              <div class="badge-row">
-                <span class="badge">React + Vite</span>
-                <span class="badge">Supabase</span>
-                <span class="badge">Multi-Tenant SaaS</span>
-              </div>
-              <div class="card-links">
-                <a class="btn btn-secondary" href="https://pharma-erp-iota.vercel.app/" target="_blank" rel="noreferrer">Live Demo</a>
-                <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="line-follower-robot.jpeg" alt="Line Follower Robot" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Line Follower Robot</h3>
-              <p>
-                An ESP32-based line-tracking robot using IR sensors and a tuned PID control loop for
-                accurate, stable path following through turns.
-              </p>
-              <div class="badge-row">
-                <span class="badge">ESP32</span>
-                <span class="badge">IR Sensors</span>
-                <span class="badge">PID</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="maze-solver-robot.jpeg" alt="Maze Solver Robot" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Maze Solver Robot</h3>
-              <p>
-                An autonomous robot implementing the Flood Fill algorithm to analyze paths and navigate
-                structured mazes via the shortest available route.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Flood Fill</span>
-                <span class="badge">Robotics</span>
-                <span class="badge">Control Logic</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="foldable-electric-scooter.jpeg" alt="Foldable Electric Scooter" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Foldable Electric Scooter</h3>
-              <p>
-                A compact electric scooter with BLDC motor control and multi-mode acceleration, designed for
-                structural compactness and real-world usability.
-              </p>
-              <div class="badge-row">
-                <span class="badge">BLDC Control</span>
-                <span class="badge">Mechanical Design</span>
-                <span class="badge">Product Build</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="voice-controlled-wheeler.jpeg" alt="Voice Controlled 3-Way Segmented Wheeler" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Voice-Controlled Segmented Wheeler</h3>
-              <p>
-                A direction-responsive robotic platform combining speech recognition with embedded motor
-                drivers for real-time voice-commanded movement.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Speech Recognition</span>
-                <span class="badge">Robotics</span>
-                <span class="badge">Motion Control</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="home-pass-system.png" alt="Smart Home Pass System" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Smart Home Pass System</h3>
-              <p>
-                A secure digital outpass system for hostels with a streamlined, role-based approval workflow
-                and tracking.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Embedded</span>
-                <span class="badge">Web</span>
-                <span class="badge">Access Control</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="home-automation-system.jpeg" alt="Home Automation System" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Home Automation System</h3>
-              <p>
-                An embedded IoT system for remote monitoring and control of household appliances over a
-                lightweight communication interface.
-              </p>
-              <div class="badge-row">
-                <span class="badge">IoT</span>
-                <span class="badge">Embedded C</span>
-                <span class="badge">Automation</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="volume-level-indicator.jpeg" alt="Volume Level Indicator" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Volume Level Indicator</h3>
-              <p>
-                An analog circuit that visualizes audio intensity through LED output — a simple, effective
-                hardware signal-monitoring build.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Analog Electronics</span>
-                <span class="badge">LED Indicators</span>
-                <span class="badge">Circuit Design</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="water-level-indicator.jpeg" alt="Water Level Indicator" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Water Level Indicator (BJT-Based)</h3>
-              <p>
-                A BJT-based water level detection circuit for automatic monitoring, built for simple and
-                cost-effective reliability.
-              </p>
-              <div class="badge-row">
-                <span class="badge">BJT Circuit</span>
-                <span class="badge">Monitoring</span>
-                <span class="badge">Control System</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="e-yantra-crop-drop-bot.jpeg" alt="E-Yantra Crop Drop Bot" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>E-Yantra Crop Drop Bot</h3>
-              <p>
-                An autonomous crop-drop robot for precision task execution, combining navigation logic with
-                reliable task handling — built for the IIT Bombay E-Yantra competition.
-              </p>
-              <div class="badge-row">
-                <span class="badge">E-Yantra</span>
-                <span class="badge">Autonomous Robot</span>
-                <span class="badge">Precision Tasks</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="mini-drone-3d-design.png" alt="Mini Drone 3D Design" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>Mini Drone 3D Design</h3>
-              <p>
-                A lightweight mini drone frame with a tapered, aerodynamic form, keeping total weight under
-                half of available thrust for better lift efficiency and stability.
-              </p>
-              <div class="badge-row">
-                <span class="badge">Fusion 360</span>
-                <span class="badge">Aerodynamics</span>
-                <span class="badge">3D Design</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article class="project-card surface reveal">
-            <div class="card-image">
-              <img src="all-in-one-pcb.jpeg" alt="All In One PCB" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>All-In-One PCB Platform</h3>
-              <p>
-                A versatile KiCad PCB platform supporting multiple robot builds — line follower, maze solver,
-                self-balancing, Wi-Fi controlled, and Bluetooth controlled — on a single board design.
-              </p>
-              <div class="badge-row">
-                <span class="badge">KiCad</span>
-                <span class="badge">PCB Design</span>
-                <span class="badge">Robot Platform</span>
-              </div>
-              <a class="btn btn-card" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-        </div>
+        <article class="card">
+          <h3>Home automation node</h3>
+          <p>An ESP32 that switches a relay load. It starts as its own access point for Wi-Fi and broker setup, keeps settings in flash, reconnects on its own, takes MQTT commands and runs ON/OFF timers.</p>
+          <ul class="chips"><li>ESP32</li><li>MQTT</li><li>Relay</li><li>PlatformIO</li></ul>
+          <a class="link sm" href="https://github.com/AvinashR-2006/Home-automation" target="_blank" rel="noopener">Source →</a>
+        </article>
+        <article class="card">
+          <h3>Home pass system</h3>
+          <p>A digital exit-pass workflow for a campus: student applies, parent approves, warden issues a QR, security scans it inside the allowed time window. Role-based sign-in, email notifications, scan logs.</p>
+          <ul class="chips"><li>TypeScript</li><li>React</li><li>QR</li><li>Email</li></ul>
+          <a class="link sm" href="https://github.com/AvinashR-2006/HomePassSystem" target="_blank" rel="noopener">Source →</a>
+        </article>
       </div>
-    </section>
-
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Skills</div>
-          <h2 class="section-title">Tools, technical strengths, and engineering foundations</h2>
-          <p class="section-subtitle">
-            Organized by category to keep the picture clear as it grows.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-group surface reveal">
-            <h3><span>01</span>Software Tools</h3>
-            <div class="skill-pills">
-              <span>Fusion 360</span>
-              <span>MATLAB</span>
-              <span>CoppeliaSim</span>
-              <span>STM Cube IDE</span>
-              <span>Arduino IDE</span>
-              <span>VS Code</span>
-              <span>KiCad</span>
-              <span>AutoCAD</span>
-              <span>LTSpice</span>
-              <span>Keil uVision</span>
-            </div>
-          </article>
-
-          <article class="skill-group surface reveal">
-            <h3><span>02</span>Technical Skills</h3>
-            <div class="skill-pills">
-              <span>PCB Design &amp; Fabrication</span>
-              <span>3D Design</span>
-              <span>3D Printing</span>
-              <span>Robotics</span>
-              <span>Soldering</span>
-              <span>Welding</span>
-            </div>
-          </article>
-
-          <article class="skill-group surface reveal">
-            <h3><span>03</span>Microcontrollers / Processors</h3>
-            <div class="skill-pills">
-              <span>Arduino UNO</span>
-              <span>ESP32</span>
-              <span>STM32</span>
-              <span>8051</span>
-              <span>8085</span>
-            </div>
-          </article>
-
-          <article class="skill-group surface reveal">
-            <h3><span>04</span>Programming</h3>
-            <div class="skill-pills">
-              <span>C++</span>
-              <span>Python</span>
-              <span>Embedded C</span>
-              <span>Assembly</span>
-              <span>JavaScript</span>
-            </div>
-          </article>
-
-          <article class="skill-group surface reveal">
-            <h3><span>05</span>Web &amp; Product Stack</h3>
-            <div class="skill-pills">
-              <span>React</span>
-              <span>Vite</span>
-              <span>Supabase</span>
-              <span>PostgreSQL</span>
-            </div>
-          </article>
-
-          <article class="skill-group surface reveal">
-            <h3><span>06</span>Algorithms</h3>
-            <div class="skill-pills">
-              <span>PID Control</span>
-              <span>Flood Fill</span>
-              <span>LSRB</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="leadership" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Leadership &amp; Involvement</div>
-          <h2 class="section-title">Leading and contributing beyond the workbench</h2>
-          <p class="section-subtitle">
-            Alongside technical work, I take on leadership and organizing roles across IEEE student chapters,
-            campus fests, and conferences.
-          </p>
-        </div>
-
-        <div class="leadership-highlights">
-          <article class="leadership-highlight reveal">
-            <span class="role-tag">Event Management Head</span>
-            <h3>IEEE PES Student Chapter</h3>
-            <p>
-              Lead event planning and on-ground execution for the IEEE Power &amp; Energy Society student
-              chapter — coordinating technical sessions and chapter-wide activities from concept through
-              delivery.
-            </p>
-          </article>
-
-          <article class="leadership-highlight reveal">
-            <span class="role-tag">Technical Member</span>
-            <h3>IEEE PELS &amp; IEEE RAS</h3>
-            <p>
-              Technical member of the IEEE Power Electronics Society (PELS) and Robotics &amp; Automation
-              Society (RAS) chapters, supporting technical content and execution for chapter and conference
-              activities.
-            </p>
-          </article>
-        </div>
-
-        <div class="activities-grid">
-          <article class="activity-card reveal">
-            <h3>Instincts — Cultural Fest</h3>
-            <p>Assistant Coordinator on the core team of SSN College of Engineering's cultural fest.</p>
-          </article>
-
-          <article class="activity-card reveal">
-            <h3>INVENTE — Technical Fest</h3>
-            <p>Sponsorship Head handling outreach and partnerships for one of the college's major technical events.</p>
-          </article>
-
-          <article class="activity-card reveal">
-            <h3>IEEE &amp; International Conferences</h3>
-            <p>Volunteered across multiple IEEE events and international conferences, supporting operations and coordination.</p>
-          </article>
-
-          <article class="activity-card reveal">
-            <h3>Build Club, SSN</h3>
-            <p>Project team member contributing to hands-on engineering builds and collaborative development.</p>
-          </article>
-
-          <article class="activity-card reveal">
-            <h3>N2K Dance Club</h3>
-            <p>Active dancer performing in multiple stage events and creative showcases.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="kicker">Contact</div>
-          <h2 class="section-title">Let's build something impactful</h2>
-          <p class="section-subtitle">
-            Reach out for collaborations, internships, engineering discussions, or product-focused opportunities.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card surface reveal">
-            <div class="contact-list">
-              <a class="contact-item" href="mailto:avinash2410032@ssn.edu.in">
-                <span class="contact-icon">Mail</span>
-                <span>avinash2410032@ssn.edu.in</span>
-              </a>
-              <a class="contact-item" href="tel:9150864113">
-                <span class="contact-icon">Call</span>
-                <span>9150864113</span>
-              </a>
-              <a class="contact-item" href="https://github.com/AvinashR-2006" target="_blank" rel="noreferrer">
-                <span class="contact-icon">Git</span>
-                <span>github.com/AvinashR-2006</span>
-              </a>
-              <a class="contact-item" href="https://www.linkedin.com/in/avinashey" target="_blank" rel="noreferrer">
-                <span class="contact-icon">In</span>
-                <span>linkedin.com/in/avinashey</span>
-              </a>
-              <a class="contact-item" href="https://instagram.com/avi_nashey" target="_blank" rel="noreferrer">
-                <span class="contact-icon">IG</span>
-                <span>instagram.com/avi_nashey</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-card surface reveal">
-            <div class="contact-note">
-              <strong>Open to engineering opportunities</strong>
-              <p>
-                I enjoy working on robotics, embedded products, hardware-software integration, and
-                full-stack systems that move from concept to prototype.
-              </p>
-              <ul>
-                <li>Available for project collaborations and internships</li>
-                <li>Interested in robotics, embedded systems, and product engineering roles</li>
-                <li>Happy to connect with teams building practical engineering solutions</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>Built by Avinash R</p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    const roles = ["Robotics Engineer", "Embedded Systems Developer", "PCB Designer", "Builder"];
-    const typing = document.getElementById("typing-text");
-    const navbar = document.getElementById("navbar");
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileNavLinks = document.querySelectorAll(".nav-links a");
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
+  <!-- TOOLBOX -->
+  <section class="chapter wide short" id="toolbox" data-model="none" data-label="Toolbox" aria-labelledby="h-tools">
+    <div class="col">
+      <p class="eyebrow rv"><span>Toolbox</span></p>
+      <h2 id="h-tools" class="rv">What I <em>work in.</em></h2>
+      <div class="logos rv">
+        <div><h3>Design</h3><ul><li><img src="img/logos/kicad.svg" alt="" width="22" height="22">KiCad</li><li><img src="img/fusion360.svg" alt="" width="22" height="22">Fusion 360</li></ul></div>
+        <div><h3>Robotics</h3><ul><li><img src="img/logos/ros.svg" alt="" width="22" height="22">ROS 2</li><li><img src="img/logos/opencv.svg" alt="" width="22" height="22">OpenCV</li><li><img src="img/logos/raspberrypi.svg" alt="" width="22" height="22">Raspberry Pi</li></ul></div>
+        <div><h3>Firmware</h3><ul><li><img src="img/logos/espressif.svg" alt="" width="22" height="22">ESP32</li><li><img src="img/logos/arduino.svg" alt="" width="22" height="22">Arduino</li><li><img src="img/logos/platformio.svg" alt="" width="22" height="22">PlatformIO</li><li><img src="img/logos/mqtt.svg" alt="" width="22" height="22">MQTT</li></ul></div>
+        <div><h3>Languages</h3><ul><li><img src="img/logos/python.svg" alt="" width="22" height="22">Python</li><li><img src="img/logos/cplusplus.svg" alt="" width="22" height="22">C++</li><li><img src="img/logos/react.svg" alt="" width="22" height="22">React</li><li><img src="img/logos/supabase.svg" alt="" width="22" height="22">Supabase</li></ul></div>
+      </div>
+      <p class="note rv">Also: Verilog (UART, 8-bit ALU, traffic-light FSM), simulation in MuJoCo.</p>
+    </div>
+  </section>
 
-    function typeEffect() {
-      const current = roles[roleIndex];
+  <!-- ABOUT -->
+  <section class="chapter" id="about" data-model="none" data-label="About" aria-labelledby="h-about">
+    <div class="split">
+      <div>
+        <p class="eyebrow rv"><span>Competitions</span></p>
+        <h2 id="h-about" class="rv">On the <em>track.</em></h2>
+        <ul class="list rv">
+          <li><span class="k">1st prize</span><span class="t">Line follower robot<small>IIT Madras, RoboRun</small></span></li>
+          <li><span class="k">1st prize</span><span class="t">Line follower robot<small>CEG Kurukshetra</small></span></li>
+          <li><span class="k">2nd prize</span><span class="t">Maze navigator<small>REC Tittanium</small></span></li>
+          <li><span class="k">Stage 2</span><span class="t">e-Yantra Robotics Competition<small>IIT Bombay, Crop Drop Bot</small></span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow rv"><span>About</span></p>
+        <div class="about rv">
+          <div class="portrait"><img src="img/avinash.jpg" alt="Avinash R in a grey blazer" width="615" height="720" loading="lazy"></div>
+          <div>
+            <p>Third-year Electrical and Electronics Engineering at SSN College of Engineering.</p>
+            <p class="muted" style="font-size:.95rem">Event management head, IEEE PES student chapter. Member of IEEE PELS, IEEE RAS and the SSN Build Club.</p>
+          </div>
+        </div>
+        <ul class="list edu rv">
+          <li><span class="k">2024 – now</span><span class="t">B.E. Electrical and Electronics Engineering<small>SSN College of Engineering, Chennai</small></span></li>
+          <li><span class="k">Class XII</span><span class="t">92.2%<small>PSBB Millennium School</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      if (!deleting) {
-        typing.textContent = current.slice(0, charIndex + 1);
-        charIndex += 1;
+  <!-- ALSO BUILT -->
+  <section class="chapter wide short" id="built" data-model="none" data-label="Also built" aria-labelledby="h-built">
+    <div class="col">
+      <p class="eyebrow rv"><span>Also built</span></p>
+      <h2 id="h-built" class="rv">Smaller things, <em>shipped.</em></h2>
+      <ul class="list rv">
+        <li><span class="k">Web</span><a class="t" href="https://pharma-erp-iota.vercel.app/" target="_blank" rel="noopener"><span class="t">Pharma ERP<small>Multi-tenant manufacturing ERP. React, Vite, Supabase.</small></span></a><span class="r">Live ↗</span></li>
+        <li><span class="k">Web</span><a class="t" href="https://fittrack-phi-ecru.vercel.app/" target="_blank" rel="noopener"><span class="t">FitTrack<small>Meal and workout tracking.</small></span></a><span class="r">Live ↗</span></li>
+        <li><span class="k">Hardware</span><a class="t" href="https://github.com/AvinashR-2006/Foldable-Electric-scooter" target="_blank" rel="noopener"><span class="t">Foldable electric scooter<small>BLDC control and mechanical design.</small></span></a><span class="r">GitHub ↗</span></li>
+        <li><span class="k">Digital</span><a class="t" href="https://github.com/AvinashR-2006/verilog-uart-tx-rx" target="_blank" rel="noopener"><span class="t">Verilog: UART, 8-bit ALU, traffic-light FSM<small>Small RTL blocks with testbenches.</small></span></a><span class="r">GitHub ↗</span></li>
+      </ul>
+    </div>
+  </section>
 
-        if (charIndex === current.length) {
-          deleting = true;
-          setTimeout(typeEffect, 1200);
-          return;
-        }
-      } else {
-        typing.textContent = current.slice(0, charIndex - 1);
-        charIndex -= 1;
+  <!-- CONTACT -->
+  <section class="chapter contact" id="contact" data-model="hola" aria-labelledby="h-contact">
+    <div class="col">
+      <p class="eyebrow rv"><span>Contact</span></p>
+      <h2 id="h-contact" class="rv">Let's <em>talk.</em></h2>
+      <a class="mail rv" href="mailto:avinashkrishna.r.2006@gmail.com">avinashkrishna.r.2006@gmail.com</a>
+      <div class="contact-grid rv">
+        <div class="actions" style="margin:0">
+          <a class="btn primary" href="resume.pdf" download>Download resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/avinashey" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/AvinashR-2006" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="qr" role="img" aria-label="QR code linking to this portfolio"><img src="img/qr.svg" alt="" width="116" height="116"><span>This site</span></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-        if (charIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-        }
-      }
+<footer><span>Avinash R · Chennai</span><span>Logos belong to their owners.</span></footer>
 
-      setTimeout(typeEffect, deleting ? 50 : 85);
-    }
-
-    typeEffect();
-
-    function closeMenu() {
-      navbar.classList.remove("menu-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navbar.classList.toggle("menu-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    mobileNavLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        if (window.innerWidth <= 760) {
-          closeMenu();
-        }
-      });
-    });
-
-    const sections = document.querySelectorAll("section[id], header[id]");
-    const navLinks = document.querySelectorAll(".nav-links a");
-
-    function setActiveLink() {
-      const scrollY = window.pageYOffset;
-
-      sections.forEach((section) => {
-        const height = section.offsetHeight;
-        const top = section.offsetTop - 140;
-        const id = section.getAttribute("id");
-
-        if (scrollY >= top && scrollY < top + height) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const active = document.querySelector('.nav-links a[href="#' + id + '"]');
-          if (active) active.classList.add("active");
-        }
-      });
-    }
-
-    window.addEventListener("scroll", setActiveLink);
-    setActiveLink();
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
-        closeMenu();
-      }
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-
-    // Lazy-loaded demo video facade: click-to-load, supports local mp4 or YouTube embed
-    document.querySelectorAll(".media-slot").forEach((slot) => {
-      const playBtn = slot.querySelector(".play-btn");
-      if (!playBtn) return;
-
-      playBtn.addEventListener("click", () => {
-        const youtubeId = slot.dataset.youtubeId;
-        const videoSrc = slot.dataset.videoSrc;
-
-        if (youtubeId) {
-          slot.innerHTML =
-            '<iframe src="https://www.youtube-nocookie.com/embed/' +
-            youtubeId +
-            '?autoplay=1" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy" allowfullscreen></iframe>';
-          return;
-        }
-
-        if (videoSrc) {
-          const video = document.createElement("video");
-          video.src = videoSrc;
-          video.controls = true;
-          video.autoplay = true;
-          video.playsInline = true;
-
-          video.addEventListener("error", () => {
-            slot.innerHTML = '<div class="media-fallback">Demo video coming soon</div>';
-          });
-
-          slot.innerHTML = "";
-          slot.appendChild(video);
-        }
-      });
-    });
-  </script>
+<script type="module" src="js/stage.js"></script>
+<script type="module" src="js/pcb.js"></script>
+<script type="module" src="js/page.js"></script>
 </body>
 </html>
